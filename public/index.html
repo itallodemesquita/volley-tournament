@@ -1,0 +1,2952 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torneio Municipal - Open Vôlei de Praia</title>
+
+    <!-- Favicon oficial: Bola Mikasa (SVG inline, compatível com todos os navegadores) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFD100' stroke='%23FFFFFF' stroke-width='4'/%3E%3Cg fill='none' stroke='%230047AB' stroke-width='4.5' stroke-linecap='round'%3E%3Ccircle cx='32' cy='32' r='22'/%3E%3Cpath d='M32 10a33.6 33.6 0 0 1 8.8 22A33.6 33.6 0 0 1 32 54'/%3E%3Cpath d='M10 32h44'/%3E%3Cpath d='M16.5 16.5c9.9 5.5 21.2 5.5 31 0'/%3E%3Cpath d='M16.5 47.5c9.9-5.5 21.2-5.5 31 0'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFD100' stroke='%23FFFFFF' stroke-width='4'/%3E%3Cg fill='none' stroke='%230047AB' stroke-width='4.5' stroke-linecap='round'%3E%3Ccircle cx='32' cy='32' r='22'/%3E%3Cpath d='M32 10a33.6 33.6 0 0 1 8.8 22A33.6 33.6 0 0 1 32 54'/%3E%3Cpath d='M10 32h44'/%3E%3Cpath d='M16.5 16.5c9.9 5.5 21.2 5.5 31 0'/%3E%3Cpath d='M16.5 47.5c9.9-5.5 21.2-5.5 31 0'/%3E%3C/g%3E%3C/svg%3E">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --apple-bg: #F5F5F7;
+            --apple-surface: #FFFFFF;
+            --apple-text: #1D1D1F;
+            --apple-muted: #86868B;
+            --mikasa-blue: #0055D4;
+            --mikasa-navy: #003380;
+            --mikasa-gold: #FFCC00;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+            background-color: var(--apple-bg);
+            color: var(--apple-text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] { -moz-appearance: textfield; }
+
+        .apple-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+        .apple-scroll::-webkit-scrollbar-track { background: transparent; }
+        .apple-scroll::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.14); border-radius: 999px; }
+        .apple-scroll::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.25); }
+
+        .apple-card {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+            border-radius: 22px;
+        }
+
+        .apple-glass {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+        }
+
+        .segmented-control {
+            background: rgba(118, 118, 128, 0.12);
+            border-radius: 12px;
+            padding: 3px;
+        }
+
+        .segmented-btn-active {
+            background: #FFFFFF;
+            color: #1D1D1F;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+        }
+
+        @keyframes sheetIn {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-sheet { animation: sheetIn 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        @media print {
+            body { background: #ffffff !important; color: #000000 !important; }
+            .no-print { display: none !important; }
+            #print-area { display: block !important; }
+            @page { margin: 1.2cm; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#FFCC00]/40 selection:text-[#003380]">
+
+    <!-- Área Exclusiva de Impressão -->
+    <div id="print-area" class="hidden w-full text-slate-900"></div>
+
+    <!-- Notificação Toast estilo Dynamic Island -->
+    <div id="toast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] translate-y-24 opacity-0 pointer-events-none transition-all duration-300 bg-[#1D1D1F]/95 backdrop-blur-xl text-white px-5 py-3 rounded-full shadow-2xl border border-white/10 flex items-center gap-2.5">
+        <span id="toast-icon" class="text-base">🏐</span>
+        <span id="toast-msg" class="text-xs sm:text-sm font-semibold tracking-tight">Ação realizada!</span>
+    </div>
+
+    <!-- Modal de Confirmação Customizado -->
+    <div id="confirm-modal" class="no-print fixed inset-0 bg-black/35 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
+        <div class="bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-[24px] max-w-sm w-full p-6 shadow-2xl animate-sheet">
+            <h3 id="modal-title" class="text-lg font-bold text-[#1D1D1F] tracking-tight mb-1.5">Confirmar Ação</h3>
+            <div id="modal-desc" class="text-[#6E6E73] text-sm leading-relaxed mb-6">Tem certeza que deseja continuar?</div>
+            <div class="flex justify-end gap-2.5">
+                <button onclick="closeModal()" class="px-4 py-2 rounded-full bg-black/[0.06] hover:bg-black/[0.1] text-[#1D1D1F] text-xs font-semibold transition">Cancelar</button>
+                <button id="modal-confirm-btn" class="px-5 py-2 rounded-full bg-[#FF3B30] hover:bg-red-600 text-white text-xs font-semibold shadow-sm transition">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Login do Organizador -->
+    <div id="auth-modal" class="no-print fixed inset-0 bg-black/35 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
+        <div class="bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-[26px] max-w-sm w-full p-6 shadow-2xl space-y-4 animate-sheet">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-[#1D1D1F] tracking-tight flex items-center gap-2">
+                    <span>🔐 Acesso Organizador</span>
+                </h3>
+                <button onclick="closeAuthModal()" class="w-8 h-8 rounded-full bg-black/[0.05] hover:bg-black/[0.1] text-[#6E6E73] flex items-center justify-center text-sm font-bold transition">✕</button>
+            </div>
+            <p class="text-xs text-[#6E6E73] leading-relaxed">Digite o PIN da organização para editar placares ponto a ponto, marcar W.O. e controlar o jogo ao vivo.</p>
+            <div>
+                <label class="block text-xs font-semibold text-[#1D1D1F] mb-1.5">PIN de Acesso (Padrão: 2026)</label>
+                <input type="password" id="organizer-pin-input" placeholder="••••"
+                    onkeydown="if(event.key==='Enter') verifyOrganizerPin()"
+                    class="w-full bg-[#F5F5F7] border border-black/[0.08] focus:bg-white focus:border-[#0055D4] focus:ring-4 focus:ring-[#0055D4]/15 rounded-2xl px-4 py-3 text-center text-xl font-bold tracking-[0.3em] text-[#1D1D1F] outline-none transition">
+            </div>
+            <div class="flex justify-end gap-2 pt-1">
+                <button onclick="closeAuthModal()" class="px-4 py-2.5 rounded-full bg-black/[0.06] hover:bg-black/[0.1] text-[#1D1D1F] text-xs font-semibold transition">Cancelar</button>
+                <button onclick="verifyOrganizerPin()" class="px-5 py-2.5 rounded-full bg-[#0055D4] hover:bg-[#0044AA] text-white text-xs font-semibold shadow-sm transition">Desbloquear</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE DETALHES DA PARTIDA -->
+    <div id="match-detail-modal" class="no-print fixed inset-0 bg-black/40 backdrop-blur-md z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) closeMatchDetail()">
+        <div class="bg-[#F5F5F7] w-full sm:max-w-2xl max-h-[92vh] rounded-t-[28px] sm:rounded-[28px] shadow-2xl border border-white/60 flex flex-col overflow-hidden animate-sheet">
+            <div class="bg-white/90 backdrop-blur-xl px-5 py-3.5 border-b border-black/[0.06] flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span id="detail-phase-badge" class="text-[11px] font-bold uppercase tracking-wider text-[#0055D4] bg-[#0055D4]/10 px-2.5 py-1 rounded-full truncate">Detalhes</span>
+                    <span id="detail-live-pill" class="hidden inline-flex items-center gap-1.5 bg-[#FF3B30] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+                        <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>AO VIVO
+                    </span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="detail-share-btn" onclick="openShareModal()" class="px-3 h-9 rounded-full bg-[#0055D4]/10 hover:bg-[#0055D4]/20 text-[#0055D4] flex items-center gap-1.5 text-xs font-bold transition" title="Gerar Card para Instagram">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                        <span class="hidden sm:inline">Compartilhar</span>
+                    </button>
+                    <button id="detail-fav-btn" onclick="toggleCurrentDetailFavorite()" class="w-9 h-9 rounded-full bg-black/[0.05] hover:bg-black/[0.1] flex items-center justify-center text-lg transition" title="Favoritar jogo">☆</button>
+                    <button onclick="closeMatchDetail()" class="w-9 h-9 rounded-full bg-black/[0.05] hover:bg-black/[0.1] text-[#1D1D1F] flex items-center justify-center text-sm font-bold transition">✕</button>
+                </div>
+            </div>
+
+            <div id="match-detail-content" class="flex-1 overflow-y-auto apple-scroll p-4 sm:p-6 space-y-5"></div>
+        </div>
+    </div>
+
+    <!-- MODAL DE GERADOR DE CARD COMPARTILHÁVEL (STORIES 9:16 & FEED 4:5) -->
+    <div id="share-card-modal" class="no-print fixed inset-0 bg-black/60 backdrop-blur-md z-[65] hidden items-center justify-center p-4" onclick="if(event.target===this) closeShareModal()">
+        <div class="bg-white rounded-[28px] max-w-lg w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-black/10 animate-sheet">
+            <div class="px-5 py-3.5 border-b border-black/[0.06] flex items-center justify-between shrink-0">
+                <h3 class="text-base font-bold text-[#1D1D1F] tracking-tight">Gerar Arte do Confronto</h3>
+                <button onclick="closeShareModal()" class="w-8 h-8 rounded-full bg-black/[0.05] hover:bg-black/[0.1] text-[#1D1D1F] flex items-center justify-center text-sm font-bold">✕</button>
+            </div>
+
+            <div class="p-5 overflow-y-auto apple-scroll space-y-4 flex-1 flex flex-col items-center">
+                <!-- Seletor de Formato -->
+                <div class="segmented-control grid grid-cols-2 w-full max-w-xs shrink-0">
+                    <button id="btn-format-story" onclick="setShareFormat('9:16')" class="py-1.5 rounded-[9px] text-xs font-semibold segmented-btn-active transition">Stories (9:16)</button>
+                    <button id="btn-format-feed" onclick="setShareFormat('4:5')" class="py-1.5 rounded-[9px] text-xs font-semibold text-[#6E6E73] transition">Feed (4:5)</button>
+                </div>
+
+                <!-- Preview da Imagem Gerada -->
+                <div class="w-full flex justify-center bg-[#F5F5F7] p-3 rounded-2xl border border-black/[0.06]">
+                    <img id="share-preview-img" alt="Prévia do card compartilhável" class="max-h-[52vh] w-auto rounded-xl shadow-lg object-contain">
+                </div>
+                <canvas id="share-canvas" class="hidden"></canvas>
+            </div>
+
+            <div class="px-5 py-3.5 bg-[#F5F5F7] border-t border-black/[0.06] flex flex-wrap items-center justify-end gap-2.5 shrink-0">
+                <button onclick="downloadShareImage()" class="px-4 py-2.5 rounded-full bg-black/[0.07] hover:bg-black/[0.12] text-[#1D1D1F] text-xs font-semibold transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    Baixar Imagem
+                </button>
+                <button onclick="nativeShareImage()" class="px-5 py-2.5 rounded-full bg-[#0055D4] hover:bg-[#0044AA] text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                    Compartilhar Agora
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cabeçalho Glassmorphism Apple + Identidade Mikasa -->
+    <header class="no-print apple-glass sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col lg:flex-row items-center justify-between gap-3">
+            <div class="flex items-center justify-between w-full lg:w-auto gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-[#FFD100] border-2 border-white flex items-center justify-center shadow-sm ring-1 ring-black/10 shrink-0">
+                        <svg class="w-8 h-8 text-[#0047AB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="9.5"/>
+                            <path d="M12 2.5a14.5 14.5 0 0 1 3.8 9.5 14.5 14.5 0 0 1-3.8 9.5"/>
+                            <path d="M2.5 12h19"/>
+                            <path d="M5.2 5.2c4.3 2.4 9.3 2.4 13.6 0"/>
+                            <path d="M5.2 18.8c4.3-2.4 9.3-2.4 13.6 0"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-bold tracking-tight text-[#1D1D1F] flex items-center gap-2">
+                            Open Vôlei de Praia
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-semibold bg-[#34C759]/15 text-[#1E8E3E] px-2.5 py-0.5 rounded-full">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#34C759] animate-pulse"></span>
+                                Ao Vivo
+                            </span>
+                        </h1>
+                        <p class="text-[11px] text-[#86868B] font-medium">Torneio Municipal • 12 Duplas</p>
+                    </div>
+                </div>
+
+                <button onclick="toggleOrganizerMode()" id="auth-btn-mobile" class="lg:hidden px-3.5 py-1.5 rounded-full bg-black/[0.06] hover:bg-black/[0.1] text-xs font-semibold text-[#1D1D1F] flex items-center gap-1.5 shrink-0 transition">
+                    <span>🔒 Organizador</span>
+                </button>
+            </div>
+
+            <nav class="segmented-control flex w-full lg:w-auto overflow-x-auto apple-scroll">
+                <button onclick="switchTab('setup')" id="tab-setup" class="hidden flex-1 lg:flex-none px-4 py-1.5 rounded-[9px] text-xs sm:text-[13px] font-semibold transition-all text-[#6E6E73] hover:text-[#1D1D1F] whitespace-nowrap">Grupos (Editar)</button>
+                <button onclick="switchTab('groups')" id="tab-groups" class="flex-1 lg:flex-none px-4 py-1.5 rounded-[9px] text-xs sm:text-[13px] font-semibold transition-all segmented-btn-active whitespace-nowrap">Fase de Grupos</button>
+                <button onclick="switchTab('knockout')" id="tab-knockout" class="flex-1 lg:flex-none px-4 py-1.5 rounded-[9px] text-xs sm:text-[13px] font-semibold transition-all text-[#6E6E73] hover:text-[#1D1D1F] whitespace-nowrap">Eliminatórias</button>
+                <button onclick="switchTab('schedule')" id="tab-schedule" class="flex-1 lg:flex-none px-4 py-1.5 rounded-[9px] text-xs sm:text-[13px] font-semibold transition-all text-[#6E6E73] hover:text-[#1D1D1F] whitespace-nowrap">Horários</button>
+            </nav>
+
+            <div class="hidden lg:flex items-center gap-2">
+                <div id="organizer-tools" class="hidden items-center gap-1.5">
+                    <button onclick="exportData()" title="Exportar Backup (JSON)" class="px-3 py-2 rounded-full bg-black/[0.05] hover:bg-black/[0.09] text-[#1D1D1F] transition text-xs font-semibold flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-[#0055D4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        <span>Salvar</span>
+                    </button>
+                    <label title="Importar Backup" class="px-3 py-2 rounded-full bg-black/[0.05] hover:bg-black/[0.09] text-[#1D1D1F] transition text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                        <svg class="w-3.5 h-3.5 text-[#0055D4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                        <span>Carregar</span>
+                        <input type="file" accept=".json" onchange="importData(event)" class="hidden">
+                    </label>
+                    <button onclick="confirmReset()" title="Resetar Torneio" class="p-2 rounded-full bg-[#FF3B30]/10 hover:bg-[#FF3B30]/20 text-[#FF3B30] transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    </button>
+                </div>
+
+                <button onclick="toggleOrganizerMode()" id="auth-btn-desktop" class="px-4 py-2 rounded-full bg-[#1D1D1F] hover:bg-black text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm">
+                    <span>🔒 Organizador</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="no-print flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <section id="live-match-banner" class="hidden"></section>
+
+        <div id="organizer-banner" class="hidden apple-card p-4 bg-gradient-to-r from-[#FFCC00]/15 via-white to-[#0055D4]/10 border border-[#FFCC00]/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-2xl bg-[#0055D4] text-white flex items-center justify-center font-bold text-base shrink-0 shadow-sm">⚡</span>
+                <div>
+                    <p class="text-sm font-bold text-[#1D1D1F]">Modo Organizador Ativo</p>
+                    <p class="text-xs text-[#6E6E73]">Toque em qualquer partida para abrir o placar ponto a ponto, linha do tempo e opção de <strong>W.O.</strong></p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="changeOrganizerPin()" class="px-3.5 py-1.5 rounded-full bg-white border border-black/10 hover:bg-black/[0.04] text-xs font-semibold text-[#1D1D1F] transition">Alterar PIN</button>
+                <button onclick="logoutOrganizer()" class="px-3.5 py-1.5 rounded-full bg-[#FF3B30] hover:bg-red-600 text-white text-xs font-semibold transition">Sair</button>
+            </div>
+        </div>
+
+        <div id="favorites-bar" class="hidden flex items-center justify-between gap-3 bg-white/90 border border-black/[0.06] px-4 py-2.5 rounded-2xl shadow-xs">
+            <div class="flex items-center gap-2 text-xs font-semibold text-[#1D1D1F]">
+                <span class="text-[#FF9500] text-base">★</span>
+                <span id="favorites-count-label">0 jogos favoritados</span>
+            </div>
+            <button onclick="toggleFavoritesFilter()" id="btn-filter-favs" class="px-3.5 py-1.5 rounded-full bg-black/[0.05] hover:bg-black/[0.1] text-xs font-semibold text-[#1D1D1F] transition">
+                Mostrar apenas favoritos
+            </button>
+        </div>
+
+        <!-- ABA 1: CADASTRO MANUAL DOS GRUPOS -->
+        <section id="view-setup" class="hidden space-y-6">
+            <div class="apple-card p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-[#1D1D1F] tracking-tight">Cadastro dos Grupos</h2>
+                    <p class="text-sm text-[#86868B] mt-0.5">Configure as 3 duplas de cada grupo (A, B, C e D) e publique no painel em tempo real.</p>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                    <button onclick="fillSampleTeams()" class="px-4 py-2.5 rounded-full bg-black/[0.06] hover:bg-black/[0.1] text-[#1D1D1F] text-xs font-semibold transition">
+                        Preencher Exemplo
+                    </button>
+                    <button onclick="confirmGroupsSetup()" class="px-5 py-2.5 rounded-full bg-[#0055D4] hover:bg-[#0044AA] text-white text-xs font-semibold shadow-sm transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        Publicar Grupos e Jogos
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="manual-groups-container"></div>
+        </section>
+
+        <!-- ABA 2: FASE DE GRUPOS -->
+        <section id="view-groups" class="space-y-6">
+            <div class="apple-card p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <p class="font-bold text-[#1D1D1F] text-sm tracking-tight flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-[#0055D4]"></span>
+                        Fase de Grupos • Set Único de 21 Pontos
+                    </p>
+                    <p class="text-xs text-[#6E6E73]">
+                        Desempate: <strong>1º Vitórias (V)</strong> · <strong>2º Pontos (PTS)</strong> · <strong>3º Confronto Direto</strong>. Toque em qualquer partida para detalhes, linha do tempo e votação.
+                    </p>
+                </div>
+                <button onclick="simulateGroupStage()" id="btn-sim-groups" class="hidden px-4 py-2 rounded-full bg-[#FFCC00]/25 hover:bg-[#FFCC00]/45 text-[#1D1D1F] text-xs font-semibold transition shrink-0">
+                    Simular Sets (21 pts)
+                </button>
+            </div>
+
+            <div id="groups-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- ABA 3: ELIMINATÓRIAS -->
+        <section id="view-knockout" class="hidden space-y-6">
+            <div class="apple-card p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-lg font-bold text-[#1D1D1F] tracking-tight">Fase Eliminatória</h2>
+                    <p class="text-xs sm:text-sm text-[#6E6E73] mt-0.5">
+                        <strong>Quartas e 3º Lugar:</strong> 2 sets de 15 + tie-break de 10 · <strong>Semis e Final:</strong> 2 sets de 21 + tie-break de 15.
+                    </p>
+                </div>
+                <span id="knockout-status-badge" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FF9500]/15 text-[#B26A00] shrink-0">
+                    Aguardando grupos
+                </span>
+            </div>
+
+            <div id="bracket-container" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start"></div>
+        </section>
+
+        <!-- ABA 4: PROGRAMAÇÃO & HORÁRIOS -->
+        <section id="view-schedule" class="hidden space-y-6">
+            <div class="apple-card p-6 space-y-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-[#1D1D1F] tracking-tight">Programação Oficial</h2>
+                        <p class="text-xs sm:text-sm text-[#86868B] mt-0.5">Ordem cronológica das partidas, resultados e favoritos.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button onclick="printTournament('schedule')" class="px-4 py-2 rounded-full bg-[#FFCC00] hover:bg-[#f2c200] text-[#1D1D1F] text-xs font-semibold transition flex items-center gap-1.5 shadow-xs">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                            Imprimir Horários
+                        </button>
+                        <button onclick="printTournament('groups')" class="px-4 py-2 rounded-full bg-[#0055D4] hover:bg-[#0044AA] text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-xs">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                            Imprimir Grupos
+                        </button>
+                        <button onclick="copyScheduleText()" class="px-4 py-2 rounded-full bg-black/[0.06] hover:bg-black/[0.1] text-[#1D1D1F] text-xs font-semibold transition flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+                            WhatsApp
+                        </button>
+                    </div>
+                </div>
+
+                <div id="schedule-generator-box" class="hidden border-t border-black/[0.06] pt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-[#6E6E73] mb-1">Data Inicial</label>
+                        <input type="date" id="sched-date" class="w-full bg-[#F5F5F7] border border-black/[0.08] focus:bg-white focus:border-[#0055D4] rounded-xl px-3 py-2 text-xs font-semibold text-[#1D1D1F] outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-[#6E6E73] mb-1">Início</label>
+                        <input type="time" id="sched-start" value="08:00" class="w-full bg-[#F5F5F7] border border-black/[0.08] focus:bg-white focus:border-[#0055D4] rounded-xl px-3 py-2 text-xs font-semibold text-[#1D1D1F] outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-[#6E6E73] mb-1">Grupos (min)</label>
+                        <input type="number" id="sched-dur-group" value="25" min="5" max="120" class="w-full bg-[#F5F5F7] border border-black/[0.08] focus:bg-white focus:border-[#0055D4] rounded-xl px-3 py-2 text-xs font-semibold text-[#1D1D1F] outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-[#6E6E73] mb-1">Playoffs (min)</label>
+                        <input type="number" id="sched-dur-ko" value="40" min="5" max="120" class="w-full bg-[#F5F5F7] border border-black/[0.08] focus:bg-white focus:border-[#0055D4] rounded-xl px-3 py-2 text-xs font-semibold text-[#1D1D1F] outline-none">
+                    </div>
+                    <div>
+                        <button onclick="autoGenerateSchedule()" class="w-full px-4 py-2.5 rounded-xl bg-[#0055D4] hover:bg-[#0044AA] text-white text-xs font-semibold shadow-xs transition">
+                            Gerar Data/Hora
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="apple-card overflow-hidden">
+                <div class="px-5 py-3.5 border-b border-black/[0.06] flex items-center justify-between bg-white">
+                    <h3 class="font-bold text-[#1D1D1F] text-sm">Ordem Geral das Partidas</h3>
+                    <span id="schedule-mode-badge" class="text-[11px] bg-[#0055D4]/10 text-[#0055D4] px-2.5 py-0.5 rounded-full font-semibold">Tempo Real</span>
+                </div>
+                <div id="schedule-list-container" class="divide-y divide-black/[0.05]"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé Oficial de Apoio Institucional -->
+    <footer class="no-print mt-12 border-t border-black/[0.07] bg-white/85 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                <img src="CABECALHO_APOIO.jpg"
+                     onerror="this.onerror=null; this.src='CABEÇALHO APOIO.jpg'; this.onerror=function(){this.style.display='none'; document.getElementById('brasao-fallback').classList.remove('hidden');};"
+                     alt="Brasão Prefeitura Municipal de Frutuoso Gomes - RN"
+                     class="h-14 w-auto object-contain rounded-xl bg-[#1D1D1F] px-3 py-1.5 shadow-xs">
+                <div id="brasao-fallback" class="hidden w-12 h-14 rounded-xl bg-[#1D1D1F] p-1.5 flex items-center justify-center shrink-0 shadow-xs">
+                    <svg viewBox="0 0 64 76" class="w-full h-full">
+                        <path d="M14 10 H50 V40 C50 54 32 64 32 64 C32 64 14 54 14 40 Z" fill="#0055D4" stroke="#FFCC00" stroke-width="3"/>
+                        <rect x="17" y="13" width="30" height="7" fill="#003380"/>
+                        <text x="32" y="18.5" text-anchor="middle" fill="#FFCC00" font-size="4.3" font-weight="bold">FRUTUOSO GOMES</text>
+                        <circle cx="38" cy="30" r="6" fill="#FFCC00"/>
+                        <path d="M24 44 V26 M24 33 H20 V29 M24 35 H28 V30" stroke="#34C759" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M17 50 Q32 42 47 50 L32 60 Z" fill="#38BDF8"/>
+                        <rect x="14" y="65" width="11" height="7" rx="1.5" fill="#111" stroke="#FFCC00" stroke-width="1"/>
+                        <text x="19.5" y="70" text-anchor="middle" fill="#FFCC00" font-size="4.5" font-weight="bold">20</text>
+                        <rect x="26.5" y="66" width="11" height="7" rx="1.5" fill="#111" stroke="#FFCC00" stroke-width="1"/>
+                        <text x="32" y="71" text-anchor="middle" fill="#FFCC00" font-size="4.5" font-weight="bold">12</text>
+                        <rect x="39" y="65" width="11" height="7" rx="1.5" fill="#111" stroke="#FFCC00" stroke-width="1"/>
+                        <text x="44.5" y="70" text-anchor="middle" fill="#FFCC00" font-size="4.5" font-weight="bold">63</text>
+                    </svg>
+                </div>
+                <div class="space-y-0.5">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-[#0055D4]">Apoio Institucional</span>
+                    <p class="text-xs sm:text-sm font-bold text-[#1D1D1F] leading-snug">
+                        Secretaria Municipal de Educação, Cultura, Turismo, Esporte e Lazer
+                    </p>
+                    <p class="text-[11px] text-[#86868B] font-medium">Prefeitura Municipal de Frutuoso Gomes • RN</p>
+                </div>
+            </div>
+            <div class="text-[11px] text-[#86868B] font-medium text-center sm:text-right">
+                Open Vôlei de Praia • Placar Oficial em Tempo Real
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA2nXjLc4mAtFU5mVyR4wHdaeuS_Qn6cQw",
+            authDomain: "torneiovolei-fg.firebaseapp.com",
+            projectId: "torneiovolei-fg",
+            storageBucket: "torneiovolei-fg.firebasestorage.app",
+            messagingSenderId: "995055571803",
+            appId: "1:995055571803:web:b5c0dd20ef22873caec07e",
+            measurementId: "G-G4GNCH09KB"
+        };
+
+        const DEFAULT_STATE = {
+            pin: "2026",
+            liveMatch: null,
+            manualGroups: {
+                A: ["Ana Patrícia / Duda", "Vitor Felipe / Renato", "Adrielson / Arthur"],
+                B: ["Evandro / Arthur", "Tainá / Vic", "Hege / Vitória"],
+                C: ["André / George", "Guto / Pedro Solberg", "Saymon / Vinícius"],
+                D: ["Carol / Bárbara", "Ágatha / Rebecca", "Talita / Taiana"]
+            },
+            configured: true,
+            groups: {
+                A: [{ name: "Ana Patrícia / Duda", order: 1 }, { name: "Vitor Felipe / Renato", order: 2 }, { name: "Adrielson / Arthur", order: 3 }],
+                B: [{ name: "Evandro / Arthur", order: 1 }, { name: "Tainá / Vic", order: 2 }, { name: "Hege / Vitória", order: 3 }],
+                C: [{ name: "André / George", order: 1 }, { name: "Guto / Pedro Solberg", order: 2 }, { name: "Saymon / Vinícius", order: 3 }],
+                D: [{ name: "Carol / Bárbara", order: 1 }, { name: "Ágatha / Rebecca", order: 2 }, { name: "Talita / Taiana", order: 3 }]
+            },
+            groupMatches: {
+                A: [
+                    { id: "A1", round: 1, home: "Ana Patrícia / Duda", away: "Vitor Felipe / Renato", homeScore: "", awayScore: "", date: "", time: "08:00", wo: null, finished: false, timeline: [], lastPoint: null },
+                    { id: "A2", round: 2, home: "Adrielson / Arthur", away: "Ana Patrícia / Duda", homeScore: "", awayScore: "", date: "", time: "09:40", wo: null, finished: false, timeline: [], lastPoint: null },
+                    { id: "A3", round: 3, home: "Vitor Felipe / Renato", away: "Adrielson / Arthur", homeScore: "", awayScore: "", date: "", time: "11:20", wo: null, finished: false, timeline: [], lastPoint: null }
+                ],
+                B: [
+                    { id: "B1", round: 1, home: "Evandro / Arthur", away: "Tainá / Vic", homeScore: "", awayScore: "", date: "", time: "08:25", wo: null, finished: false, timeline: [], lastPoint: null },
+                    { id: "B2", round: 2, home: "Hege / Vitória", away: "Evandro / Arthur", homeScore: "", awayScore: "", date: "", time: "10:05", wo: null, finished: false, timeline: [], lastPoint: null },
+                    { id: "B3", round: 3, home: "Tainá / Vic", away: "Hege / Vitória", homeScore: "", awayScore: "", date: "", time: "11:45", wo: null, finished: false, timeline: [], lastPoint: null }
+                ],
+                C: [
+                    { id: "C1", round: 1, home: "André / George", away: "Guto / Pedro Solberg", homeScore: "", awayScore: "", date: "", time: "08:50", wo: null, finished: false, timeline: [], lastPoint: null },
+                    { id: "C2", round: 2, home: "Saymon / Vinícius", away: "André / George", homeScore: "", awayScore: "", date: "", time: "10:30", wo: null, finished: false, timeline: [], lastPoint: null },
+                    { id: "C3", round: 3, home: "Guto / Pedro Solberg", away: "Saymon / Vinícius", homeScore: "", awayScore: "", date: "", time: "12:10", wo: null, finished: false, timeline: [], lastPoint: null }
+                ],
+                D: [
+                    { id: "D1", round: 1, home: "Carol / Bárbara", away: "Ágatha / Rebecca", homeScore: "", awayScore: "", date: "", time: "09:15", wo: null, finished: false, timeline: [], lastPoint: null },
+                    { id: "D2", round: 2, home: "Talita / Taiana", away: "Carol / Bárbara", homeScore: "", awayScore: "", date: "", time: "10:55", wo: null, finished: false, timeline: [], lastPoint: null },
+                    { id: "D3", round: 3, home: "Ágatha / Rebecca", away: "Talita / Taiana", homeScore: "", awayScore: "", date: "", time: "12:35", wo: null, finished: false, timeline: [], lastPoint: null }
+                ]
+            },
+            knockout: {
+                qf1: { s1Home: '', s1Away: '', s2Home: '', s2Away: '', s3Home: '', s3Away: '', date: '', time: '14:00', wo: null, finished: false, s1Timeline: [], s2Timeline: [], s3Timeline: [], lastPoint: null, activeSet: 1 },
+                qf2: { s1Home: '', s1Away: '', s2Home: '', s2Away: '', s3Home: '', s3Away: '', date: '', time: '14:40', wo: null, finished: false, s1Timeline: [], s2Timeline: [], s3Timeline: [], lastPoint: null, activeSet: 1 },
+                qf3: { s1Home: '', s1Away: '', s2Home: '', s2Away: '', s3Home: '', s3Away: '', date: '', time: '15:20', wo: null, finished: false, s1Timeline: [], s2Timeline: [], s3Timeline: [], lastPoint: null, activeSet: 1 },
+                qf4: { s1Home: '', s1Away: '', s2Home: '', s2Away: '', s3Home: '', s3Away: '', date: '', time: '16:00', wo: null, finished: false, s1Timeline: [], s2Timeline: [], s3Timeline: [], lastPoint: null, activeSet: 1 },
+                sf1: { s1Home: '', s1Away: '', s2Home: '', s2Away: '', s3Home: '', s3Away: '', date: '', time: '16:40', wo: null, finished: false, s1Timeline: [], s2Timeline: [], s3Timeline: [], lastPoint: null, activeSet: 1 },
+                sf2: { s1Home: '', s1Away: '', s2Home: '', s2Away: '', s3Home: '', s3Away: '', date: '', time: '17:20', wo: null, finished: false, s1Timeline: [], s2Timeline: [], s3Timeline: [], lastPoint: null, activeSet: 1 },
+                third: { s1Home: '', s1Away: '', s2Home: '', s2Away: '', s3Home: '', s3Away: '', date: '', time: '18:00', wo: null, finished: false, s1Timeline: [], s2Timeline: [], s3Timeline: [], lastPoint: null, activeSet: 1 },
+                final: { s1Home: '', s1Away: '', s2Home: '', s2Away: '', s3Home: '', s3Away: '', date: '', time: '18:40', wo: null, finished: false, s1Timeline: [], s2Timeline: [], s3Timeline: [], lastPoint: null, activeSet: 1 }
+            }
+        };
+
+        let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        let publicVotes = {};
+        let isOrganizer = sessionStorage.getItem('mikasa_is_organizer') === 'true';
+        let currentTab = 'groups';
+        let filterOnlyFavorites = false;
+        let currentDetail = null;
+
+        function readCookieJSON(name, fallback) {
+            try {
+                const match = document.cookie.split('; ').find(row => row.startsWith(name + '='));
+                if (!match) return fallback;
+                return JSON.parse(decodeURIComponent(match.split('=')[1]));
+            } catch {
+                return fallback;
+            }
+        }
+
+        function writeCookieJSON(name, value) {
+            try {
+                const encoded = encodeURIComponent(JSON.stringify(value));
+                document.cookie = `${name}=${encoded}; max-age=31536000; path=/; SameSite=Lax`;
+            } catch (e) {
+                console.warn('Não foi possível salvar preferência local:', e);
+            }
+        }
+
+        let userFavorites = readCookieJSON('mikasa_favs', []);
+        let userLocalVotes = readCookieJSON('mikasa_user_votes', {});
+
+        function getMatchKey(type, id) {
+            return `${type}:${id}`;
+        }
+
+        function isFavorite(type, id) {
+            return userFavorites.includes(getMatchKey(type, id));
+        }
+
+        window.toggleFavorite = function(type, id, event) {
+            if (event) event.stopPropagation();
+            const key = getMatchKey(type, id);
+            if (userFavorites.includes(key)) {
+                userFavorites = userFavorites.filter(k => k !== key);
+                showToast('Removido dos favoritos');
+            } else {
+                userFavorites.push(key);
+                showToast('Jogo favoritado neste dispositivo ★');
+            }
+            writeCookieJSON('mikasa_favs', userFavorites);
+            updateFavoritesBar();
+            renderAllViews();
+            if (currentDetail && currentDetail.type === type && currentDetail.id === id) {
+                renderMatchDetailModal();
+            }
+        };
+
+        window.toggleCurrentDetailFavorite = function() {
+            if (!currentDetail) return;
+            window.toggleFavorite(currentDetail.type, currentDetail.id);
+        };
+
+        window.toggleFavoritesFilter = function() {
+            filterOnlyFavorites = !filterOnlyFavorites;
+            updateFavoritesBar();
+            renderAllViews();
+        };
+
+        function updateFavoritesBar() {
+            const bar = document.getElementById('favorites-bar');
+            const label = document.getElementById('favorites-count-label');
+            const btn = document.getElementById('btn-filter-favs');
+            if (!bar || !label || !btn) return;
+
+            if (userFavorites.length > 0) {
+                bar.classList.remove('hidden');
+                label.textContent = userFavorites.length === 1 ? '1 jogo favoritado' : `${userFavorites.length} jogos favoritados`;
+                btn.textContent = filterOnlyFavorites ? 'Mostrar todos os jogos' : 'Mostrar apenas favoritos';
+                btn.className = filterOnlyFavorites
+                    ? 'px-3.5 py-1.5 rounded-full bg-[#FF9500] text-white text-xs font-semibold transition shadow-xs'
+                    : 'px-3.5 py-1.5 rounded-full bg-black/[0.05] hover:bg-black/[0.1] text-xs font-semibold text-[#1D1D1F] transition';
+            } else {
+                filterOnlyFavorites = false;
+                bar.classList.add('hidden');
+            }
+        }
+
+        function normalizeState(raw) {
+            const merged = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...raw };
+            ['A', 'B', 'C', 'D'].forEach(g => {
+                if (merged.groupMatches[g]) {
+                    merged.groupMatches[g] = merged.groupMatches[g].map(m => ({
+                        wo: null,
+                        finished: false,
+                        timeline: [],
+                        lastPoint: null,
+                        ...m
+                    }));
+                }
+            });
+            Object.keys(DEFAULT_STATE.knockout).forEach(k => {
+                merged.knockout[k] = {
+                    wo: null,
+                    finished: false,
+                    s1Timeline: [],
+                    s2Timeline: [],
+                    s3Timeline: [],
+                    lastPoint: null,
+                    activeSet: 1,
+                    ...(merged.knockout[k] || {})
+                };
+            });
+            return merged;
+        }
+
+        // ==========================================
+        // SINCRONIZAÇÃO EM TEMPO REAL (FIRESTORE)
+        // ==========================================
+        let db = null;
+        let tournamentDocRef = null;
+        let votesDocRef = null;
+
+        async function initRealtimeSync() {
+            try {
+                const app = initializeApp(firebaseConfig);
+                try {
+                    const auth = getAuth(app);
+                    await signInAnonymously(auth);
+                } catch (authErr) {
+                    // Prossegue mesmo se autenticação anônima não estiver habilitada no console
+                }
+
+                db = getFirestore(app);
+                tournamentDocRef = doc(db, 'torneios', 'principal');
+                votesDocRef = doc(db, 'torneios', 'votos');
+
+                onSnapshot(tournamentDocRef, (snapshot) => {
+                    if (snapshot.exists()) {
+                        const remoteData = snapshot.data();
+                        if (remoteData && remoteData.groups && remoteData.knockout) {
+                            state = normalizeState(remoteData);
+                            renderAllViews();
+                            if (currentDetail) renderMatchDetailModal();
+                        }
+                    } else {
+                        setDoc(tournamentDocRef, state).catch(err => console.warn("Aviso init banco:", err));
+                    }
+                }, (error) => {
+                    console.error("Erro na sincronização em tempo real:", error);
+                    showToast("Verifique as regras do Firestore no Console.", true);
+                });
+
+                onSnapshot(votesDocRef, (snapshot) => {
+                    if (snapshot.exists()) {
+                        publicVotes = snapshot.data() || {};
+                        if (currentDetail) renderMatchDetailModal();
+                    }
+                }, (error) => {
+                    console.warn("Aviso ao ler votos:", error);
+                });
+            } catch (e) {
+                console.error("Falha ao iniciar sincronização:", e);
+            }
+        }
+
+        async function saveState() {
+            if (!isOrganizer) return;
+            if (tournamentDocRef) {
+                try {
+                    await setDoc(tournamentDocRef, state);
+                } catch (e) {
+                    console.error("Erro ao publicar atualização ao vivo:", e);
+                    showToast("Erro ao sincronizar na nuvem!", true);
+                }
+            }
+        }
+
+        window.castPublicVote = async function(type, id, side) {
+            const key = getMatchKey(type, id);
+            if (userLocalVotes[key]) {
+                showToast('Você já votou nesta partida!');
+                return;
+            }
+            userLocalVotes[key] = side;
+            writeCookieJSON('mikasa_user_votes', userLocalVotes);
+
+            if (!publicVotes[key]) publicVotes[key] = { home: 0, away: 0 };
+            publicVotes[key][side] = (publicVotes[key][side] || 0) + 1;
+            if (currentDetail) renderMatchDetailModal();
+
+            if (votesDocRef) {
+                try {
+                    await setDoc(votesDocRef, {
+                        [key]: { [side]: increment(1) }
+                    }, { merge: true });
+                    showToast('Voto registrado! 🏐');
+                } catch (e) {
+                    console.error('Erro ao registrar voto:', e);
+                }
+            } else {
+                showToast('Voto registrado! 🏐');
+            }
+        };
+
+        // ==========================================
+        // LINHA DO TEMPO PONTO A PONTO
+        // ==========================================
+        function renderPointTimelineHTML(timeline, homeName, awayName) {
+            if (!timeline || timeline.length === 0) {
+                return `
+                    <div class="bg-[#F5F5F7] rounded-2xl p-4 text-center text-xs text-[#86868B]">
+                        A linha do tempo ponto a ponto aparecerá aqui conforme os pontos forem marcados.
+                    </div>
+                `;
+            }
+
+            let hCount = 0;
+            let aCount = 0;
+            const columns = timeline.map((pt, idx) => {
+                const isLast = idx === timeline.length - 1;
+                if (pt === 'H') {
+                    hCount++;
+                    return `
+                        <div class="flex flex-col items-center gap-1.5 shrink-0">
+                            <span class="w-7 h-7 rounded-lg bg-[#0055D4] text-white text-[11px] font-bold flex items-center justify-center shadow-xs ${isLast ? 'ring-2 ring-[#FFCC00] scale-105' : ''}">${hCount}</span>
+                            <span class="w-7 h-7"></span>
+                        </div>
+                    `;
+                } else {
+                    aCount++;
+                    return `
+                        <div class="flex flex-col items-center gap-1.5 shrink-0">
+                            <span class="w-7 h-7"></span>
+                            <span class="w-7 h-7 rounded-lg bg-[#FF3B30] text-white text-[11px] font-bold flex items-center justify-center shadow-xs ${isLast ? 'ring-2 ring-[#FFCC00] scale-105' : ''}">${aCount}</span>
+                        </div>
+                    `;
+                }
+            }).join('');
+
+            return `
+                <div class="bg-[#1D1D1F] rounded-2xl p-4 text-white space-y-3 shadow-inner">
+                    <div class="flex items-center justify-between text-[11px] font-semibold text-white/70">
+                        <span class="flex items-center gap-1.5 truncate max-w-[45%]">
+                            <span class="w-2.5 h-2.5 rounded-sm bg-[#0055D4] shrink-0"></span>
+                            <span class="truncate">${homeName}</span>
+                        </span>
+                        <span class="text-[10px] uppercase tracking-wider text-white/40">Linha do Tempo</span>
+                        <span class="flex items-center gap-1.5 truncate max-w-[45%]">
+                            <span class="truncate">${awayName}</span>
+                            <span class="w-2.5 h-2.5 rounded-sm bg-[#FF3B30] shrink-0"></span>
+                        </span>
+                    </div>
+                    <div class="overflow-x-auto apple-scroll pb-1">
+                        <div class="flex items-center gap-1.5 min-w-max py-1">
+                            ${columns}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // CONTROLE DE ACESSO: ESPECTADOR VS ORGANIZADOR
+        // ==========================================
+        function updateRoleUI() {
+            const tabSetup = document.getElementById('tab-setup');
+            const orgTools = document.getElementById('organizer-tools');
+            const orgBanner = document.getElementById('organizer-banner');
+            const btnSim = document.getElementById('btn-sim-groups');
+            const schedGen = document.getElementById('schedule-generator-box');
+            const authBtnDesk = document.getElementById('auth-btn-desktop');
+            const authBtnMob = document.getElementById('auth-btn-mobile');
+            const schedBadge = document.getElementById('schedule-mode-badge');
+
+            if (!tabSetup || !orgTools || !orgBanner) return;
+
+            if (isOrganizer) {
+                tabSetup.classList.remove('hidden');
+                orgTools.classList.remove('hidden');
+                orgTools.classList.add('flex');
+                orgBanner.classList.remove('hidden');
+                if (btnSim) btnSim.classList.remove('hidden');
+                if (schedGen) schedGen.classList.remove('hidden');
+                if (authBtnDesk) {
+                    authBtnDesk.innerHTML = '<span>🔓 Sair do Editor</span>';
+                    authBtnDesk.className = 'px-4 py-2 rounded-full bg-[#0055D4] hover:bg-[#0044AA] text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm';
+                }
+                if (authBtnMob) authBtnMob.innerHTML = '<span>🔓 Sair</span>';
+                if (schedBadge) schedBadge.textContent = 'Modo Edição';
+            } else {
+                tabSetup.classList.add('hidden');
+                orgTools.classList.add('hidden');
+                orgTools.classList.remove('flex');
+                orgBanner.classList.add('hidden');
+                if (btnSim) btnSim.classList.add('hidden');
+                if (schedGen) schedGen.classList.add('hidden');
+                if (authBtnDesk) {
+                    authBtnDesk.innerHTML = '<span>🔒 Organizador</span>';
+                    authBtnDesk.className = 'px-4 py-2 rounded-full bg-[#1D1D1F] hover:bg-black text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm';
+                }
+                if (authBtnMob) authBtnMob.innerHTML = '<span>🔒 Organizador</span>';
+                if (schedBadge) schedBadge.textContent = 'Tempo Real';
+                if (currentTab === 'setup') switchTab('groups');
+            }
+        }
+
+        window.toggleOrganizerMode = function() {
+            if (isOrganizer) {
+                logoutOrganizer();
+            } else {
+                document.getElementById('organizer-pin-input').value = '';
+                const modal = document.getElementById('auth-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => document.getElementById('organizer-pin-input').focus(), 100);
+            }
+        };
+
+        window.closeAuthModal = function() {
+            const modal = document.getElementById('auth-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.verifyOrganizerPin = function() {
+            const input = document.getElementById('organizer-pin-input').value.trim();
+            const validPin = state.pin || "2026";
+            if (input === validPin) {
+                isOrganizer = true;
+                sessionStorage.setItem('mikasa_is_organizer', 'true');
+                closeAuthModal();
+                updateRoleUI();
+                renderAllViews();
+                if (currentDetail) renderMatchDetailModal();
+                showToast('Modo Organizador ativado');
+            } else {
+                showToast('PIN incorreto! Tente novamente.', true);
+            }
+        };
+
+        window.logoutOrganizer = function() {
+            isOrganizer = false;
+            sessionStorage.removeItem('mikasa_is_organizer');
+            updateRoleUI();
+            renderAllViews();
+            if (currentDetail) renderMatchDetailModal();
+            showToast('Modo Espectador ativado');
+        };
+
+        window.changeOrganizerPin = function() {
+            const modal = document.getElementById('confirm-modal');
+            document.getElementById('modal-title').textContent = 'Alterar PIN do Organizador';
+            document.getElementById('modal-desc').innerHTML = `
+                <p class="mb-3">Defina uma nova senha para proteger a edição do torneio:</p>
+                <input type="text" id="new-pin-field" value="${state.pin || '2026'}" class="w-full bg-[#F5F5F7] border border-black/10 rounded-2xl px-3 py-2.5 text-center font-bold text-lg text-[#1D1D1F] outline-none">
+            `;
+            modalCallback = () => {
+                const newPin = document.getElementById('new-pin-field').value.trim();
+                if (newPin.length >= 3) {
+                    state.pin = newPin;
+                    saveState();
+                    showToast('Novo PIN salvo!');
+                } else {
+                    showToast('O PIN deve ter pelo menos 3 caracteres.', true);
+                }
+            };
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        // ==========================================
+        // SET POINT, MATCH POINT E ENCERRAMENTO
+        // ==========================================
+        function getSetStatus(hScore, aScore, targetPts, isMatchDecidingSet) {
+            const h = hScore === '' || hScore === null ? 0 : parseInt(hScore, 10);
+            const a = aScore === '' || aScore === null ? 0 : parseInt(aScore, 10);
+            const max = Math.max(h, a);
+            const diff = Math.abs(h - a);
+
+            const setCompleted = max >= targetPts && diff >= 2;
+            const winnerSide = setCompleted ? (h > a ? 'home' : 'away') : null;
+
+            let pointAlert = null;
+            if (!setCompleted) {
+                const homeAtPoint = (h >= targetPts - 1 && h - a >= 1);
+                const awayAtPoint = (a >= targetPts - 1 && a - h >= 1);
+                if (homeAtPoint || awayAtPoint) {
+                    const side = homeAtPoint ? 'home' : 'away';
+                    const pointsCount = Math.max(1, (side === 'home' ? h - a : a - h));
+                    pointAlert = {
+                        side,
+                        type: isMatchDecidingSet ? 'MATCH POINT' : 'SET POINT',
+                        count: pointsCount
+                    };
+                }
+            }
+
+            return { setCompleted, winnerSide, pointAlert };
+        }
+
+        function evaluateMatchCutOff(info) {
+            if (info.wo) {
+                return { reachedCutOff: true, pointAlert: null, suggestedWinner: info.wo };
+            }
+
+            if (info.type === 'group') {
+                const st = getSetStatus(info.data.homeScore, info.data.awayScore, 21, true);
+                return {
+                    reachedCutOff: st.setCompleted,
+                    pointAlert: info.finished ? null : st.pointAlert,
+                    suggestedWinner: st.winnerSide
+                };
+            } else {
+                const d = info.data;
+                const s1 = getSetStatus(d.s1Home, d.s1Away, info.setPts, false);
+                const s2 = getSetStatus(d.s2Home, d.s2Away, info.setPts, false);
+                const s3 = getSetStatus(d.s3Home, d.s3Away, info.tbPts, true);
+
+                let homeClosedSets = 0;
+                let awayClosedSets = 0;
+                if (s1.winnerSide === 'home') homeClosedSets++; else if (s1.winnerSide === 'away') awayClosedSets++;
+                if (s2.winnerSide === 'home') homeClosedSets++; else if (s2.winnerSide === 'away') awayClosedSets++;
+                if (s3.winnerSide === 'home') homeClosedSets++; else if (s3.winnerSide === 'away') awayClosedSets++;
+
+                const reachedCutOff = homeClosedSets >= 2 || awayClosedSets >= 2;
+                const suggestedWinner = reachedCutOff ? (homeClosedSets >= 2 ? 'home' : 'away') : null;
+
+                let pointAlert = null;
+                if (!info.finished && !reachedCutOff) {
+                    const activeSet = d.activeSet || 1;
+                    if (activeSet === 1 && !s1.setCompleted && s1.pointAlert) {
+                        pointAlert = s1.pointAlert;
+                    } else if (activeSet === 2 && !s2.setCompleted && s2.pointAlert) {
+                        const isMatchDeciding = (s2.pointAlert.side === 'home' && homeClosedSets === 1) ||
+                                                (s2.pointAlert.side === 'away' && awayClosedSets === 1);
+                        pointAlert = { ...s2.pointAlert, type: isMatchDeciding ? 'MATCH POINT' : 'SET POINT' };
+                    } else if (activeSet === 3 && !s3.setCompleted && s3.pointAlert) {
+                        pointAlert = { ...s3.pointAlert, type: 'MATCH POINT' };
+                    }
+                }
+
+                return { reachedCutOff, pointAlert, suggestedWinner };
+            }
+        }
+
+        window.finishMatch = function(type, id, event) {
+            if (event) event.stopPropagation();
+            if (!isOrganizer) return;
+
+            if (type === 'group') {
+                const g = id.charAt(0);
+                const m = state.groupMatches[g].find(item => item.id === id);
+                if (!m) return;
+                m.finished = true;
+            } else {
+                const m = state.knockout[id];
+                if (!m) return;
+                m.finished = true;
+            }
+
+            if (state.liveMatch && state.liveMatch.type === type && state.liveMatch.id === id) {
+                state.liveMatch = null;
+            }
+
+            saveState();
+            renderAllViews();
+            if (currentDetail) renderMatchDetailModal();
+            showToast('Partida encerrada oficialmente! 🏁');
+        };
+
+        window.reopenMatch = function(type, id, event) {
+            if (event) event.stopPropagation();
+            if (!isOrganizer) return;
+
+            if (type === 'group') {
+                const g = id.charAt(0);
+                const m = state.groupMatches[g].find(item => item.id === id);
+                if (m) m.finished = false;
+            } else {
+                const m = state.knockout[id];
+                if (m) m.finished = false;
+            }
+
+            saveState();
+            renderAllViews();
+            if (currentDetail) renderMatchDetailModal();
+            showToast('Partida reaberta para edição');
+        };
+
+        // ==========================================
+        // CONTROLE DE PONTOS (+1 / -1), ÚLTIMO PONTO E W.O.
+        // ==========================================
+        window.adjustGroupPoint = function(groupKey, matchIdx, side, delta) {
+            if (!isOrganizer) return;
+            const m = state.groupMatches[groupKey][matchIdx];
+            if (!m) return;
+            m.wo = null;
+            if (delta < 0) m.finished = false;
+            if (!Array.isArray(m.timeline)) m.timeline = [];
+
+            const field = side === 'home' ? 'homeScore' : 'awayScore';
+            const otherField = side === 'home' ? 'awayScore' : 'homeScore';
+            const current = m[field] === '' ? 0 : parseInt(m[field], 10);
+            if (m[otherField] === '') m[otherField] = 0;
+
+            const nextVal = Math.max(0, current + delta);
+            m[field] = nextVal;
+
+            const code = side === 'home' ? 'H' : 'A';
+            if (delta > 0) {
+                m.timeline.push(code);
+                m.lastPoint = side;
+            } else if (delta < 0) {
+                const lastIdx = m.timeline.lastIndexOf(code);
+                if (lastIdx !== -1) m.timeline.splice(lastIdx, 1);
+                const lastEntry = m.timeline[m.timeline.length - 1];
+                m.lastPoint = lastEntry === 'H' ? 'home' : (lastEntry === 'A' ? 'away' : null);
+            }
+
+            saveState();
+            renderAllViews();
+            if (currentDetail) renderMatchDetailModal();
+        };
+
+        window.adjustKnockoutPoint = function(matchId, setNum, side, delta) {
+            if (!isOrganizer) return;
+            const m = state.knockout[matchId];
+            if (!m) return;
+            m.wo = null;
+            if (delta < 0) m.finished = false;
+            m.activeSet = setNum;
+
+            const tlKey = `s${setNum}Timeline`;
+            if (!Array.isArray(m[tlKey])) m[tlKey] = [];
+
+            const field = `s${setNum}${side === 'home' ? 'Home' : 'Away'}`;
+            const otherField = `s${setNum}${side === 'home' ? 'Away' : 'Home'}`;
+            const current = m[field] === '' ? 0 : parseInt(m[field], 10);
+            if (m[otherField] === '') m[otherField] = 0;
+
+            const nextVal = Math.max(0, current + delta);
+            m[field] = nextVal;
+
+            const code = side === 'home' ? 'H' : 'A';
+            if (delta > 0) {
+                m[tlKey].push(code);
+                m.lastPoint = side;
+            } else if (delta < 0) {
+                const lastIdx = m[tlKey].lastIndexOf(code);
+                if (lastIdx !== -1) m[tlKey].splice(lastIdx, 1);
+                const lastEntry = m[tlKey][m[tlKey].length - 1];
+                m.lastPoint = lastEntry === 'H' ? 'home' : (lastEntry === 'A' ? 'away' : null);
+            }
+
+            saveState();
+            renderAllViews();
+            if (currentDetail) renderMatchDetailModal();
+        };
+
+        window.setActiveKnockoutSet = function(matchId, setNum) {
+            if (!state.knockout[matchId]) return;
+            state.knockout[matchId].activeSet = setNum;
+            if (isOrganizer) saveState();
+            if (currentDetail) renderMatchDetailModal();
+        };
+
+        window.applyWO = function(type, id, winnerSide) {
+            if (!isOrganizer) return;
+            if (type === 'group') {
+                const groupKey = id.charAt(0);
+                const m = state.groupMatches[groupKey].find(item => item.id === id);
+                if (!m) return;
+                if (!winnerSide) {
+                    m.wo = null;
+                    m.finished = false;
+                    m.homeScore = '';
+                    m.awayScore = '';
+                    m.timeline = [];
+                    m.lastPoint = null;
+                    showToast('W.O. removido');
+                } else {
+                    m.wo = winnerSide;
+                    m.finished = true;
+                    m.homeScore = winnerSide === 'home' ? 21 : 0;
+                    m.awayScore = winnerSide === 'away' ? 21 : 0;
+                    m.timeline = [];
+                    m.lastPoint = null;
+                    if (state.liveMatch && state.liveMatch.type === 'group' && state.liveMatch.id === id) state.liveMatch = null;
+                    showToast('Resultado W.O. (21 × 0) encerrado!');
+                }
+            } else {
+                const m = state.knockout[id];
+                if (!m) return;
+                const isShortSet = ['qf1', 'qf2', 'qf3', 'qf4', 'third'].includes(id);
+                const pts = isShortSet ? 15 : 21;
+
+                if (!winnerSide) {
+                    m.wo = null;
+                    m.finished = false;
+                    m.s1Home = ''; m.s1Away = '';
+                    m.s2Home = ''; m.s2Away = '';
+                    m.s3Home = ''; m.s3Away = '';
+                    m.s1Timeline = []; m.s2Timeline = []; m.s3Timeline = [];
+                    m.lastPoint = null;
+                    showToast('W.O. removido');
+                } else {
+                    m.wo = winnerSide;
+                    m.finished = true;
+                    m.s1Home = winnerSide === 'home' ? pts : 0;
+                    m.s1Away = winnerSide === 'away' ? pts : 0;
+                    m.s2Home = winnerSide === 'home' ? pts : 0;
+                    m.s2Away = winnerSide === 'away' ? pts : 0;
+                    m.s3Home = '';
+                    m.s3Away = '';
+                    m.s1Timeline = []; m.s2Timeline = []; m.s3Timeline = [];
+                    m.lastPoint = null;
+                    if (state.liveMatch && state.liveMatch.type === 'knockout' && state.liveMatch.id === id) state.liveMatch = null;
+                    showToast(`Resultado W.O. (${pts}×0, ${pts}×0) encerrado!`);
+                }
+            }
+            saveState();
+            renderAllViews();
+            if (currentDetail) renderMatchDetailModal();
+        };
+
+        // ==========================================
+        // BANNER AO VIVO
+        // ==========================================
+        window.toggleLiveMatch = function(type, id, event) {
+            if (event) event.stopPropagation();
+            if (!isOrganizer) return;
+            if (state.liveMatch && state.liveMatch.type === type && state.liveMatch.id === id) {
+                state.liveMatch = null;
+                showToast('Partida removida do destaque Ao Vivo');
+            } else {
+                state.liveMatch = { type, id };
+                showToast('Partida destacada AO VIVO!');
+            }
+            saveState();
+            renderAllViews();
+            if (currentDetail) renderMatchDetailModal();
+        };
+
+        function getMatchObjectByRef(type, id) {
+            if (type === 'group') {
+                const groupKey = id.charAt(0);
+                const idx = (state.groupMatches[groupKey] || []).findIndex(item => item.id === id);
+                if (idx === -1) return null;
+                const m = state.groupMatches[groupKey][idx];
+                return {
+                    type: 'group',
+                    id: m.id,
+                    groupKey,
+                    matchIdx: idx,
+                    phase: `Grupo ${groupKey} · Rodada ${m.round}`,
+                    formatLabel: 'Set único de 21 pontos',
+                    home: m.home,
+                    away: m.away,
+                    date: m.date || '',
+                    time: m.time || '',
+                    wo: m.wo || null,
+                    finished: Boolean(m.finished),
+                    lastPoint: m.lastPoint || null,
+                    timeline: m.timeline || [],
+                    data: m
+                };
+            } else {
+                const ko = getKnockoutBracketData();
+                const map = {
+                    qf1: { phase: 'Quartas de Final 1', format: 'Melhor de 3 (15/15/10)', h: ko.qf1Home, a: ko.qf1Away, res: ko.resQF1, setPts: 15, tbPts: 10 },
+                    qf2: { phase: 'Quartas de Final 2', format: 'Melhor de 3 (15/15/10)', h: ko.qf2Home, a: ko.qf2Away, res: ko.resQF2, setPts: 15, tbPts: 10 },
+                    qf3: { phase: 'Quartas de Final 3', format: 'Melhor de 3 (15/15/10)', h: ko.qf3Home, a: ko.qf3Away, res: ko.resQF3, setPts: 15, tbPts: 10 },
+                    qf4: { phase: 'Quartas de Final 4', format: 'Melhor de 3 (15/15/10)', h: ko.qf4Home, a: ko.qf4Away, res: ko.resQF4, setPts: 15, tbPts: 10 },
+                    sf1: { phase: 'Semifinal 1', format: 'Melhor de 3 (21/21/15)', h: ko.sf1Home, a: ko.sf1Away, res: ko.resSF1, setPts: 21, tbPts: 15 },
+                    sf2: { phase: 'Semifinal 2', format: 'Melhor de 3 (21/21/15)', h: ko.sf2Home, a: ko.sf2Away, res: ko.resSF2, setPts: 21, tbPts: 15 },
+                    third: { phase: '🥉 Disputa 3º Lugar', format: 'Melhor de 3 (15/15/10)', h: ko.thirdHome, a: ko.thirdAway, res: ko.resThird, setPts: 15, tbPts: 10 },
+                    final: { phase: '🏆 Grande Final', format: 'Melhor de 3 (21/21/15)', h: ko.finHome, a: ko.finAway, res: ko.resFinal, setPts: 21, tbPts: 15 }
+                };
+                const item = map[id];
+                const d = state.knockout[id];
+                if (!item || !d) return null;
+                return {
+                    type: 'knockout',
+                    id,
+                    phase: item.phase,
+                    formatLabel: item.format,
+                    setPts: item.setPts,
+                    tbPts: item.tbPts,
+                    home: item.h,
+                    away: item.a,
+                    date: d.date || '',
+                    time: d.time || '',
+                    wo: d.wo || null,
+                    finished: Boolean(d.finished),
+                    lastPoint: d.lastPoint || null,
+                    result: item.res,
+                    data: d
+                };
+            }
+        }
+
+        function renderLiveBanner() {
+            const banner = document.getElementById('live-match-banner');
+            if (!banner) return;
+            if (!state.liveMatch) {
+                banner.classList.add('hidden');
+                return;
+            }
+
+            const info = getMatchObjectByRef(state.liveMatch.type, state.liveMatch.id);
+            if (!info) {
+                banner.classList.add('hidden');
+                return;
+            }
+
+            const cutOffInfo = evaluateMatchCutOff(info);
+            let scoreHome = '0', scoreAway = '0', subScore = info.formatLabel;
+            let activeTimeline = [];
+
+            if (info.type === 'group') {
+                scoreHome = info.data.homeScore !== '' ? info.data.homeScore : '0';
+                scoreAway = info.data.awayScore !== '' ? info.data.awayScore : '0';
+                activeTimeline = info.timeline || [];
+            } else {
+                scoreHome = info.result.homeSets;
+                scoreAway = info.result.awaySets;
+                const d = info.data;
+                const setsDetail = [];
+                if (d.s1Home !== '' || d.s1Away !== '') setsDetail.push(`1º Set: ${d.s1Home || 0}×${d.s1Away || 0}`);
+                if (d.s2Home !== '' || d.s2Away !== '') setsDetail.push(`2º Set: ${d.s2Home || 0}×${d.s2Away || 0}`);
+                if (d.s3Home !== '' || d.s3Away !== '') setsDetail.push(`Tie-Break: ${d.s3Home || 0}×${d.s3Away || 0}`);
+                subScore = setsDetail.length ? setsDetail.join('  ·  ') : info.formatLabel;
+                const activeSet = d.activeSet || 1;
+                activeTimeline = d[`s${activeSet}Timeline`] || [];
+            }
+
+            const homeServeDot = info.lastPoint === 'home'
+                ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold text-[#FFCC00] bg-white/10 px-2 py-0.5 rounded-full">🏐 Último ponto</span>`
+                : '';
+            const awayServeDot = info.lastPoint === 'away'
+                ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold text-[#FFCC00] bg-white/10 px-2 py-0.5 rounded-full">🏐 Último ponto</span>`
+                : '';
+
+            const pointAlertBadge = cutOffInfo.pointAlert
+                ? `<span class="inline-flex items-center gap-1.5 bg-[#FFCC00] text-[#1D1D1F] text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow animate-bounce">🔥 ${cutOffInfo.pointAlert.type} (${cutOffInfo.pointAlert.side === 'home' ? info.home.split('/')[0].trim() : info.away.split('/')[0].trim()})</span>`
+                : '';
+
+            const finishBannerBtn = (isOrganizer && cutOffInfo.reachedCutOff && !info.finished)
+                ? `<button onclick="finishMatch('${info.type}', '${info.id}', event)" class="text-[11px] bg-[#34C759] hover:bg-emerald-500 text-white px-3 py-1 rounded-full font-bold shadow transition">✓ Encerrar Partida</button>`
+                : '';
+
+            banner.classList.remove('hidden');
+            banner.innerHTML = `
+                <div onclick="openMatchDetail('${info.type}', '${info.id}')" class="cursor-pointer bg-gradient-to-br from-[#0B1F4B] via-[#004099] to-[#0055D4] rounded-[26px] p-5 sm:p-6 text-white shadow-xl border border-white/15 space-y-4 transition hover:shadow-2xl">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center gap-2 bg-[#FF3B30] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+                                <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                                Ao Vivo na Quadra
+                            </span>
+                            ${pointAlertBadge}
+                        </div>
+                        <span class="text-xs font-semibold text-[#FFCC00]">${info.phase}</span>
+                        <div class="flex items-center gap-2">
+                            ${finishBannerBtn}
+                            <span class="text-[11px] font-medium text-white/75 hidden sm:inline">Toque para detalhes →</span>
+                            ${isOrganizer ? `<button onclick="toggleLiveMatch('${info.type}', '${info.id}', event)" class="text-[11px] bg-white/15 hover:bg-white/25 px-3 py-1 rounded-full font-semibold transition">Tirar Destaque ✕</button>` : ''}
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 sm:gap-6">
+                        <div class="flex-1 text-right space-y-1">
+                            <p class="text-sm sm:text-xl font-bold tracking-tight leading-snug">${info.home}</p>
+                            <div>${homeServeDot}</div>
+                        </div>
+
+                        <div class="flex items-center gap-3 bg-black/25 backdrop-blur-md border border-white/15 px-5 py-2.5 rounded-2xl shrink-0">
+                            <span class="text-3xl sm:text-5xl font-extrabold text-[#FFCC00] tabular-nums">${scoreHome}</span>
+                            <span class="text-base font-semibold text-white/50">×</span>
+                            <span class="text-3xl sm:text-5xl font-extrabold text-[#FFCC00] tabular-nums">${scoreAway}</span>
+                        </div>
+
+                        <div class="flex-1 text-left space-y-1">
+                            <p class="text-sm sm:text-xl font-bold tracking-tight leading-snug">${info.away}</p>
+                            <div>${awayServeDot}</div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <span class="text-[11px] font-medium text-white/85 bg-white/10 px-3.5 py-1 rounded-full">${subScore}</span>
+                    </div>
+
+                    ${activeTimeline.length > 0 ? `<div onclick="event.stopPropagation()">${renderPointTimelineHTML(activeTimeline, info.home, info.away)}</div>` : ''}
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // MODAL DE DETALHAMENTO DA PARTIDA
+        // ==========================================
+        window.openMatchDetail = function(type, id, initialTab = 'details') {
+            currentDetail = { type, id, activeTab: initialTab };
+            const modal = document.getElementById('match-detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderMatchDetailModal();
+        };
+
+        window.closeMatchDetail = function() {
+            currentDetail = null;
+            const modal = document.getElementById('match-detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.switchDetailTab = function(tab) {
+            if (!currentDetail) return;
+            currentDetail.activeTab = tab;
+            renderMatchDetailModal();
+        };
+
+        function getTeamFormAndMatches(teamName) {
+            const all = getAllMatchesList();
+            const teamMatches = all.filter(m => m.home === teamName || m.away === teamName);
+            const form = [];
+
+            teamMatches.forEach(m => {
+                if (m.type === 'group') {
+                    const g = m.groupKey;
+                    const raw = state.groupMatches[g][m.matchIdx];
+                    if (raw.homeScore !== '' && raw.awayScore !== '') {
+                        const hs = parseInt(raw.homeScore, 10);
+                        const as = parseInt(raw.awayScore, 10);
+                        const won = (m.home === teamName && hs > as) || (m.away === teamName && as > hs);
+                        form.push(won ? 'V' : 'D');
+                    }
+                } else {
+                    const ko = getMatchObjectByRef('knockout', m.matchId);
+                    if (ko && ko.result && ko.result.winner) {
+                        form.push(ko.result.winner === teamName ? 'V' : 'D');
+                    }
+                }
+            });
+
+            return { teamMatches, form };
+        }
+
+        function renderMatchDetailModal() {
+            if (!currentDetail) return;
+            const info = getMatchObjectByRef(currentDetail.type, currentDetail.id);
+            if (!info) return;
+
+            const isLive = state.liveMatch && state.liveMatch.type === info.type && state.liveMatch.id === info.id;
+            const fav = isFavorite(info.type, info.id);
+            const cutOffInfo = evaluateMatchCutOff(info);
+
+            document.getElementById('detail-phase-badge').textContent = info.phase;
+            const livePill = document.getElementById('detail-live-pill');
+            if (isLive) livePill.classList.remove('hidden');
+            else livePill.classList.add('hidden');
+
+            const favBtn = document.getElementById('detail-fav-btn');
+            favBtn.textContent = fav ? '★' : '☆';
+            favBtn.className = fav
+                ? 'w-9 h-9 rounded-full bg-[#FF9500]/15 text-[#FF9500] flex items-center justify-center text-lg transition'
+                : 'w-9 h-9 rounded-full bg-black/[0.05] hover:bg-black/[0.1] text-[#86868B] flex items-center justify-center text-lg transition';
+
+            let bigHomeScore = '-', bigAwayScore = '-';
+            let activeTimeline = [];
+            let activeSetNum = 1;
+
+            if (info.type === 'group') {
+                bigHomeScore = info.data.homeScore !== '' ? info.data.homeScore : '-';
+                bigAwayScore = info.data.awayScore !== '' ? info.data.awayScore : '-';
+                activeTimeline = info.timeline || [];
+            } else {
+                activeSetNum = info.data.activeSet || 1;
+                bigHomeScore = info.result.homeSets;
+                bigAwayScore = info.result.awaySets;
+                activeTimeline = info.data[`s${activeSetNum}Timeline`] || [];
+            }
+
+            const dateTimeStr = `${info.date ? formatShortDate(info.date) + ' · ' : ''}${info.time || 'Horário a definir'}`;
+
+            let pointAlertHTML = '';
+            if (cutOffInfo.pointAlert) {
+                const teamAtPoint = cutOffInfo.pointAlert.side === 'home' ? info.home : info.away;
+                const isMatchPt = cutOffInfo.pointAlert.type === 'MATCH POINT';
+                pointAlertHTML = `
+                    <div class="rounded-2xl px-4 py-2.5 text-center font-bold text-xs flex items-center justify-center gap-2 ${isMatchPt ? 'bg-[#FF3B30]/15 text-[#D70015] border border-[#FF3B30]/30' : 'bg-[#FFCC00]/30 text-[#1D1D1F] border border-[#FFCC00]'}">
+                        <span>🔥 ${cutOffInfo.pointAlert.type}!</span>
+                        <span class="font-semibold">A 1 ponto de fechar: <strong>${teamAtPoint}</strong></span>
+                    </div>
+                `;
+            }
+
+            let finishControlHTML = '';
+            if (isOrganizer) {
+                if (info.finished) {
+                    finishControlHTML = `
+                        <div class="bg-[#34C759]/12 border border-[#34C759]/30 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2 text-xs font-bold text-[#1E8E3E]">
+                                <span>🏁 Partida Encerrada Oficialmente</span>
+                            </div>
+                            <button onclick="reopenMatch('${info.type}', '${info.id}', event)" class="px-3.5 py-1.5 rounded-full bg-white border border-black/10 hover:bg-black/5 text-xs font-semibold text-[#1D1D1F] transition">
+                                Reabrir Edição
+                            </button>
+                        </div>
+                    `;
+                } else if (cutOffInfo.reachedCutOff) {
+                    const winnerLabel = cutOffInfo.suggestedWinner === 'home' ? info.home : info.away;
+                    finishControlHTML = `
+                        <div class="bg-gradient-to-r from-[#34C759]/15 to-[#0055D4]/10 border-2 border-[#34C759] rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
+                            <div class="text-center sm:text-left">
+                                <p class="text-xs font-extrabold text-[#1E8E3E] uppercase tracking-wider">Pontuação de corte atingida!</p>
+                                <p class="text-xs text-[#1D1D1F] mt-0.5">Vitória de <strong>${winnerLabel}</strong>. Deseja encerrar a partida?</p>
+                            </div>
+                            <button onclick="finishMatch('${info.type}', '${info.id}', event)" class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#34C759] hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition shrink-0">
+                                ✓ Finalizar / Encerrar Partida
+                            </button>
+                        </div>
+                    `;
+                }
+            }
+
+            let organizerControlHTML = '';
+            if (isOrganizer) {
+                if (info.type === 'group') {
+                    organizerControlHTML = `
+                        ${finishControlHTML}
+                        <div class="apple-card p-4 space-y-4 border-[#0055D4]/20">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-[#0055D4] uppercase tracking-wider">Controle do Placar (Set 21 pts)</span>
+                                <button onclick="toggleLiveMatch('group', '${info.id}')" class="px-3 py-1 rounded-full text-[11px] font-semibold transition ${isLive ? 'bg-[#FF3B30] text-white' : 'bg-black/[0.06] text-[#1D1D1F] hover:bg-black/[0.1]'}">
+                                    ${isLive ? '● Encerrar Ao Vivo' : 'Marcar Ao Vivo'}
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-[#0055D4]/5 border border-[#0055D4]/15 rounded-2xl p-3 text-center space-y-2">
+                                    <p class="text-xs font-bold text-[#0055D4] truncate">${info.home}</p>
+                                    <div class="flex items-center justify-center gap-2">
+                                        <button onclick="adjustGroupPoint('${info.groupKey}', ${info.matchIdx}, 'home', -1)" class="w-10 h-10 rounded-full bg-white border border-black/10 text-lg font-bold text-[#1D1D1F] hover:bg-black/5 active:scale-95 transition">−</button>
+                                        <span class="text-2xl font-extrabold text-[#1D1D1F] w-10 tabular-nums">${info.data.homeScore !== '' ? info.data.homeScore : 0}</span>
+                                        <button onclick="adjustGroupPoint('${info.groupKey}', ${info.matchIdx}, 'home', 1)" class="w-10 h-10 rounded-full bg-[#0055D4] text-white text-lg font-bold hover:bg-[#0044AA] active:scale-95 shadow-sm transition">+</button>
+                                    </div>
+                                </div>
+
+                                <div class="bg-[#FF3B30]/5 border border-[#FF3B30]/15 rounded-2xl p-3 text-center space-y-2">
+                                    <p class="text-xs font-bold text-[#FF3B30] truncate">${info.away}</p>
+                                    <div class="flex items-center justify-center gap-2">
+                                        <button onclick="adjustGroupPoint('${info.groupKey}', ${info.matchIdx}, 'away', -1)" class="w-10 h-10 rounded-full bg-white border border-black/10 text-lg font-bold text-[#1D1D1F] hover:bg-black/5 active:scale-95 transition">−</button>
+                                        <span class="text-2xl font-extrabold text-[#1D1D1F] w-10 tabular-nums">${info.data.awayScore !== '' ? info.data.awayScore : 0}</span>
+                                        <button onclick="adjustGroupPoint('${info.groupKey}', ${info.matchIdx}, 'away', 1)" class="w-10 h-10 rounded-full bg-[#FF3B30] text-white text-lg font-bold hover:bg-red-600 active:scale-95 shadow-sm transition">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-[11px] font-semibold text-[#86868B]">Desistência (W.O. automático 21×0):</span>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <button onclick="applyWO('group', '${info.id}', 'home')" class="px-3 py-1 rounded-full text-[11px] font-semibold ${info.wo === 'home' ? 'bg-[#0055D4] text-white' : 'bg-black/[0.05] hover:bg-black/[0.1] text-[#1D1D1F]'} transition">W.O. ${info.home.split('/')[0].trim()}</button>
+                                    <button onclick="applyWO('group', '${info.id}', 'away')" class="px-3 py-1 rounded-full text-[11px] font-semibold ${info.wo === 'away' ? 'bg-[#FF3B30] text-white' : 'bg-black/[0.05] hover:bg-black/[0.1] text-[#1D1D1F]'} transition">W.O. ${info.away.split('/')[0].trim()}</button>
+                                    ${info.wo ? `<button onclick="applyWO('group', '${info.id}', null)" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 transition">Desfazer W.O.</button>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    const sHomeVal = info.data[`s${activeSetNum}Home`] !== '' ? info.data[`s${activeSetNum}Home`] : 0;
+                    const sAwayVal = info.data[`s${activeSetNum}Away`] !== '' ? info.data[`s${activeSetNum}Away`] : 0;
+                    organizerControlHTML = `
+                        ${finishControlHTML}
+                        <div class="apple-card p-4 space-y-4 border-[#0055D4]/20">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="segmented-control inline-flex">
+                                    <button onclick="setActiveKnockoutSet('${info.id}', 1)" class="px-3 py-1 rounded-lg text-[11px] font-semibold ${activeSetNum === 1 ? 'segmented-btn-active' : 'text-[#6E6E73]'}">Set 1 (${info.setPts})</button>
+                                    <button onclick="setActiveKnockoutSet('${info.id}', 2)" class="px-3 py-1 rounded-lg text-[11px] font-semibold ${activeSetNum === 2 ? 'segmented-btn-active' : 'text-[#6E6E73]'}">Set 2 (${info.setPts})</button>
+                                    <button onclick="setActiveKnockoutSet('${info.id}', 3)" class="px-3 py-1 rounded-lg text-[11px] font-semibold ${activeSetNum === 3 ? 'segmented-btn-active' : 'text-[#6E6E73]'}">TB (${info.tbPts})</button>
+                                </div>
+                                <button onclick="toggleLiveMatch('knockout', '${info.id}')" class="px-3 py-1 rounded-full text-[11px] font-semibold transition ${isLive ? 'bg-[#FF3B30] text-white' : 'bg-black/[0.06] text-[#1D1D1F] hover:bg-black/[0.1]'}">
+                                    ${isLive ? '● Encerrar Ao Vivo' : 'Marcar Ao Vivo'}
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-[#0055D4]/5 border border-[#0055D4]/15 rounded-2xl p-3 text-center space-y-2">
+                                    <p class="text-xs font-bold text-[#0055D4] truncate">${info.home}</p>
+                                    <div class="flex items-center justify-center gap-2">
+                                        <button onclick="adjustKnockoutPoint('${info.id}', ${activeSetNum}, 'home', -1)" class="w-10 h-10 rounded-full bg-white border border-black/10 text-lg font-bold text-[#1D1D1F] active:scale-95 transition">−</button>
+                                        <span class="text-2xl font-extrabold text-[#1D1D1F] w-10 tabular-nums">${sHomeVal}</span>
+                                        <button onclick="adjustKnockoutPoint('${info.id}', ${activeSetNum}, 'home', 1)" class="w-10 h-10 rounded-full bg-[#0055D4] text-white text-lg font-bold active:scale-95 shadow-sm transition">+</button>
+                                    </div>
+                                </div>
+
+                                <div class="bg-[#FF3B30]/5 border border-[#FF3B30]/15 rounded-2xl p-3 text-center space-y-2">
+                                    <p class="text-xs font-bold text-[#FF3B30] truncate">${info.away}</p>
+                                    <div class="flex items-center justify-center gap-2">
+                                        <button onclick="adjustKnockoutPoint('${info.id}', ${activeSetNum}, 'away', -1)" class="w-10 h-10 rounded-full bg-white border border-black/10 text-lg font-bold text-[#1D1D1F] active:scale-95 transition">−</button>
+                                        <span class="text-2xl font-extrabold text-[#1D1D1F] w-10 tabular-nums">${sAwayVal}</span>
+                                        <button onclick="adjustKnockoutPoint('${info.id}', ${activeSetNum}, 'away', 1)" class="w-10 h-10 rounded-full bg-[#FF3B30] text-white text-lg font-bold active:scale-95 shadow-sm transition">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-[11px] font-semibold text-[#86868B]">Desistência (W.O. 2 sets a 0):</span>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <button onclick="applyWO('knockout', '${info.id}', 'home')" class="px-3 py-1 rounded-full text-[11px] font-semibold ${info.wo === 'home' ? 'bg-[#0055D4] text-white' : 'bg-black/[0.05] hover:bg-black/[0.1] text-[#1D1D1F]'} transition">W.O. ${info.home.split('/')[0].trim()}</button>
+                                    <button onclick="applyWO('knockout', '${info.id}', 'away')" class="px-3 py-1 rounded-full text-[11px] font-semibold ${info.wo === 'away' ? 'bg-[#FF3B30] text-white' : 'bg-black/[0.05] hover:bg-black/[0.1] text-[#1D1D1F]'} transition">W.O. ${info.away.split('/')[0].trim()}</button>
+                                    ${info.wo ? `<button onclick="applyWO('knockout', '${info.id}', null)" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 transition">Desfazer W.O.</button>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            const mKey = getMatchKey(info.type, info.id);
+            const votesObj = publicVotes[mKey] || { home: 0, away: 0 };
+            const vHome = votesObj.home || 0;
+            const vAway = votesObj.away || 0;
+            const totalVotes = vHome + vAway;
+            const pctHome = totalVotes > 0 ? Math.round((vHome / totalVotes) * 100) : 50;
+            const pctAway = totalVotes > 0 ? 100 - pctHome : 50;
+            const myVote = userLocalVotes[mKey];
+
+            const pollHTML = `
+                <div class="apple-card p-5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="text-sm font-bold text-[#1D1D1F]">Quem vencerá?</h4>
+                            <p class="text-xs text-[#86868B]">${myVote ? 'Obrigado pelo seu voto! Acompanhe a torcida ao vivo.' : 'Vote agora na dupla favorita'}</p>
+                        </div>
+                        <span class="text-xs font-semibold text-[#86868B]">${totalVotes} ${totalVotes === 1 ? 'voto' : 'votos'}</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="castPublicVote('${info.type}', '${info.id}', 'home')" ${myVote ? 'disabled' : ''} class="p-3 rounded-2xl border text-left transition ${myVote === 'home' ? 'bg-[#0055D4]/10 border-[#0055D4] ring-1 ring-[#0055D4]' : 'bg-[#F5F5F7] border-black/[0.06] hover:border-[#0055D4]'}">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-[#1D1D1F] truncate">${info.home}</span>
+                                ${myVote ? `<span class="text-xs font-extrabold text-[#0055D4]">${pctHome}%</span>` : ''}
+                            </div>
+                            ${myVote ? `<div class="mt-2 h-1.5 w-full bg-black/10 rounded-full overflow-hidden"><div class="h-full bg-[#0055D4] rounded-full transition-all duration-500" style="width:${pctHome}%"></div></div>` : ''}
+                        </button>
+
+                        <button onclick="castPublicVote('${info.type}', '${info.id}', 'away')" ${myVote ? 'disabled' : ''} class="p-3 rounded-2xl border text-left transition ${myVote === 'away' ? 'bg-[#FF3B30]/10 border-[#FF3B30] ring-1 ring-[#FF3B30]' : 'bg-[#F5F5F7] border-black/[0.06] hover:border-[#FF3B30]'}">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-[#1D1D1F] truncate">${info.away}</span>
+                                ${myVote ? `<span class="text-xs font-extrabold text-[#FF3B30]">${pctAway}%</span>` : ''}
+                            </div>
+                            ${myVote ? `<div class="mt-2 h-1.5 w-full bg-black/10 rounded-full overflow-hidden"><div class="h-full bg-[#FF3B30] rounded-full transition-all duration-500" style="width:${pctAway}%"></div></div>` : ''}
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            let tabBodyHTML = '';
+
+            if (currentDetail.activeTab === 'details') {
+                const setSelectorForGuest = (!isOrganizer && info.type === 'knockout') ? `
+                    <div class="flex items-center justify-center">
+                        <div class="segmented-control inline-flex">
+                            <button onclick="setActiveKnockoutSet('${info.id}', 1)" class="px-3 py-1 rounded-lg text-[11px] font-semibold ${activeSetNum === 1 ? 'segmented-btn-active' : 'text-[#6E6E73]'}">1º Set (${info.data.s1Home !== '' ? info.data.s1Home : '-'}×${info.data.s1Away !== '' ? info.data.s1Away : '-'})</button>
+                            <button onclick="setActiveKnockoutSet('${info.id}', 2)" class="px-3 py-1 rounded-lg text-[11px] font-semibold ${activeSetNum === 2 ? 'segmented-btn-active' : 'text-[#6E6E73]'}">2º Set (${info.data.s2Home !== '' ? info.data.s2Home : '-'}×${info.data.s2Away !== '' ? info.data.s2Away : '-'})</button>
+                            ${info.result.needsTieBreak ? `<button onclick="setActiveKnockoutSet('${info.id}', 3)" class="px-3 py-1 rounded-lg text-[11px] font-semibold ${activeSetNum === 3 ? 'segmented-btn-active' : 'text-[#6E6E73]'}">Tie-Break (${info.data.s3Home !== '' ? info.data.s3Home : '-'}×${info.data.s3Away !== '' ? info.data.s3Away : '-'})</button>` : ''}
+                        </div>
+                    </div>
+                ` : '';
+
+                tabBodyHTML = `
+                    ${organizerControlHTML}
+                    ${setSelectorForGuest}
+                    ${renderPointTimelineHTML(activeTimeline, info.home, info.away)}
+                    ${pollHTML}
+                `;
+            } else if (currentDetail.activeTab === 'standings') {
+                const groupsToShow = info.type === 'group' ? [info.groupKey] : ['A', 'B', 'C', 'D'];
+                tabBodyHTML = groupsToShow.map(g => {
+                    const st = calculateGroupStandings(g);
+                    const rows = st.map((t, i) => {
+                        const isPlaying = t.name === info.home || t.name === info.away;
+                        const { form } = getTeamFormAndMatches(t.name);
+                        const formBadges = form.map(f => `<span class="w-5 h-5 rounded-md text-[10px] font-bold flex items-center justify-center ${f === 'V' ? 'bg-[#34C759] text-white' : 'bg-[#FF3B30] text-white'}">${f}</span>`).join('') || '<span class="text-[10px] text-[#86868B]">—</span>';
+                        return `
+                            <tr class="border-b border-black/[0.05] last:border-0 ${isPlaying ? 'bg-[#0055D4]/[0.07]' : ''}">
+                                <td class="py-2.5 pl-4 pr-2 text-xs font-bold ${i < 2 ? 'text-[#0055D4]' : 'text-[#86868B]'}">${i + 1}º</td>
+                                <td class="py-2.5 px-2 text-xs font-bold text-[#1D1D1F] truncate">${t.name}</td>
+                                <td class="py-2.5 px-2"><div class="flex items-center justify-center gap-1">${formBadges}</div></td>
+                                <td class="py-2.5 px-2 text-center text-xs font-extrabold text-[#0055D4]">${t.v}</td>
+                                <td class="py-2.5 pl-2 pr-4 text-center text-xs font-semibold text-[#1D1D1F]">${t.pp}</td>
+                            </tr>
+                        `;
+                    }).join('');
+
+                    return `
+                        <div class="apple-card overflow-hidden">
+                            <div class="px-4 py-3 border-b border-black/[0.06] flex items-center justify-between">
+                                <span class="text-xs font-bold text-[#1D1D1F]">Classificação · Grupo ${g}</span>
+                                <span class="text-[10px] font-semibold text-[#86868B]">Top 2 classificam</span>
+                            </div>
+                            <table class="w-full text-left">
+                                <thead>
+                                    <tr class="text-[10px] font-semibold uppercase text-[#86868B] border-b border-black/[0.05] bg-[#F5F5F7]/60">
+                                        <th class="py-2 pl-4 pr-2 w-8">#</th>
+                                        <th class="py-2 px-2">Dupla</th>
+                                        <th class="py-2 px-2 text-center">Recentes</th>
+                                        <th class="py-2 px-2 text-center">V</th>
+                                        <th class="py-2 pl-2 pr-4 text-center">PTS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${rows}</tbody>
+                            </table>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                const renderTeamScheduleBlock = (teamName, accentClass) => {
+                    const { teamMatches } = getTeamFormAndMatches(teamName);
+                    const otherMatches = teamMatches.filter(m => !(m.type === info.type && m.rawId === info.id));
+                    const itemsHTML = otherMatches.length > 0 ? otherMatches.map(m => `
+                        <div onclick="openMatchDetail('${m.type}', '${m.rawId}')" class="cursor-pointer p-3 rounded-xl bg-[#F5F5F7] hover:bg-black/[0.06] transition flex items-center justify-between gap-2 text-xs">
+                            <div class="flex flex-col shrink-0">
+                                <span class="font-bold text-[#1D1D1F]">${m.time || '--:--'}</span>
+                                <span class="text-[10px] text-[#86868B]">${m.phase}</span>
+                            </div>
+                            <div class="flex items-center gap-2 flex-1 justify-end min-w-0">
+                                <span class="truncate font-semibold ${m.home === teamName ? 'text-[#0055D4]' : 'text-[#1D1D1F]'}">${m.home}</span>
+                                <span class="px-2 py-0.5 rounded-md bg-white font-bold text-[11px] shrink-0 shadow-xs">${m.score}</span>
+                                <span class="truncate font-semibold ${m.away === teamName ? 'text-[#0055D4]' : 'text-[#1D1D1F]'}">${m.away}</span>
+                            </div>
+                        </div>
+                    `).join('') : `<p class="text-xs text-[#86868B] text-center py-2">Nenhuma outra partida agendada ainda.</p>`;
+
+                    return `
+                        <div class="apple-card p-4 space-y-3">
+                            <h4 class="text-xs font-bold uppercase tracking-wider ${accentClass}">Partidas de ${teamName}</h4>
+                            <div class="space-y-2">${itemsHTML}</div>
+                        </div>
+                    `;
+                };
+
+                tabBodyHTML = `
+                    ${renderTeamScheduleBlock(info.home, 'text-[#0055D4]')}
+                    ${renderTeamScheduleBlock(info.away, 'text-[#FF3B30]')}
+                `;
+            }
+
+            document.getElementById('match-detail-content').innerHTML = `
+                <div class="apple-card p-5 text-center space-y-3">
+                    <div class="flex items-center justify-center gap-2 text-xs font-semibold text-[#86868B]">
+                        <span>${dateTimeStr} · ${info.formatLabel}</span>
+                        ${info.finished ? '<span class="bg-[#34C759]/15 text-[#1E8E3E] text-[10px] font-bold px-2.5 py-0.5 rounded-full">✓ Encerrada</span>' : ''}
+                    </div>
+
+                    ${pointAlertHTML}
+
+                    <div class="flex items-center justify-between gap-3 pt-1">
+                        <div class="flex-1 text-right space-y-1">
+                            <p class="text-sm sm:text-base font-bold text-[#1D1D1F] leading-snug">${info.home}</p>
+                            ${info.lastPoint === 'home' ? '<span class="inline-flex items-center gap-1 text-[10px] font-bold text-[#0055D4] bg-[#0055D4]/10 px-2 py-0.5 rounded-full">🏐 Último ponto</span>' : ''}
+                        </div>
+
+                        <div class="px-4 py-2 rounded-2xl bg-[#F5F5F7] border border-black/[0.06] flex items-center gap-2.5 shrink-0">
+                            <span class="text-2xl sm:text-3xl font-extrabold text-[#1D1D1F] tabular-nums">${bigHomeScore}</span>
+                            <span class="text-xs font-bold text-[#86868B]">×</span>
+                            <span class="text-2xl sm:text-3xl font-extrabold text-[#1D1D1F] tabular-nums">${bigAwayScore}</span>
+                        </div>
+
+                        <div class="flex-1 text-left space-y-1">
+                            <p class="text-sm sm:text-base font-bold text-[#1D1D1F] leading-snug">${info.away}</p>
+                            ${info.lastPoint === 'away' ? '<span class="inline-flex items-center gap-1 text-[10px] font-bold text-[#FF3B30] bg-[#FF3B30]/10 px-2 py-0.5 rounded-full">🏐 Último ponto</span>' : ''}
+                        </div>
+                    </div>
+
+                    ${info.wo ? `<div class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 text-[11px] font-bold px-3 py-1 rounded-full">⚠️ Encerrado por W.O. (${info.wo === 'home' ? info.home : info.away} venceu)</div>` : ''}
+                </div>
+
+                <div class="segmented-control grid grid-cols-3">
+                    <button onclick="switchDetailTab('details')" class="py-1.5 rounded-[9px] text-xs font-semibold transition ${currentDetail.activeTab === 'details' ? 'segmented-btn-active' : 'text-[#6E6E73]'}">Detalhes & Voto</button>
+                    <button onclick="switchDetailTab('standings')" class="py-1.5 rounded-[9px] text-xs font-semibold transition ${currentDetail.activeTab === 'standings' ? 'segmented-btn-active' : 'text-[#6E6E73]'}">Classificação</button>
+                    <button onclick="switchDetailTab('matches')" class="py-1.5 rounded-[9px] text-xs font-semibold transition ${currentDetail.activeTab === 'matches' ? 'segmented-btn-active' : 'text-[#6E6E73]'}">Partidas</button>
+                </div>
+
+                ${tabBodyHTML}
+            `;
+        }
+
+        // ==========================================
+        // UTILITÁRIOS GERAIS
+        // ==========================================
+        function formatShortDate(dateStr) {
+            if (!dateStr) return '';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return dateStr;
+            return `${parts[2]}/${parts[1]}`;
+        }
+
+        let toastTimer = null;
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            const text = document.getElementById('toast-msg');
+            if (!toast) return;
+            text.textContent = msg;
+            icon.textContent = isError ? '⚠️' : '🏐';
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2800);
+        }
+
+        window.switchTab = function(tabName) {
+            if (tabName === 'setup' && !isOrganizer) {
+                showToast('Acesso exclusivo para organizadores!', true);
+                return;
+            }
+            currentTab = tabName;
+
+            ['setup', 'groups', 'knockout', 'schedule'].forEach(t => {
+                const viewEl = document.getElementById(`view-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                if (viewEl) viewEl.classList.add('hidden');
+                if (btn) btn.className = `${t === 'setup' && !isOrganizer ? 'hidden' : ''} flex-1 lg:flex-none px-4 py-1.5 rounded-[9px] text-xs sm:text-[13px] font-semibold transition-all text-[#6E6E73] hover:text-[#1D1D1F] whitespace-nowrap`;
+            });
+
+            const activeView = document.getElementById(`view-${tabName}`);
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            if (activeView) activeView.classList.remove('hidden');
+            if (activeBtn) activeBtn.className = 'flex-1 lg:flex-none px-4 py-1.5 rounded-[9px] text-xs sm:text-[13px] font-semibold transition-all segmented-btn-active whitespace-nowrap';
+
+            renderAllViews();
+        };
+
+        function renderAllViews() {
+            renderLiveBanner();
+            if (currentTab === 'setup' && isOrganizer) renderManualGroups();
+            if (currentTab === 'groups') renderGroups();
+            if (currentTab === 'knockout') renderKnockout();
+            if (currentTab === 'schedule') renderSchedule();
+        }
+
+        // ==========================================
+        // 1. CADASTRO MANUAL DOS GRUPOS
+        // ==========================================
+        function renderManualGroups() {
+            const container = document.getElementById('manual-groups-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            ['A', 'B', 'C', 'D'].forEach(groupKey => {
+                const teams = state.manualGroups[groupKey];
+                const inputsHTML = teams.map((team, idx) => `
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xs font-bold text-[#0055D4] bg-[#0055D4]/10 w-6 h-6 rounded-full flex items-center justify-center shrink-0">${idx + 1}</span>
+                        <input type="text" value="${team}" placeholder="Nome da dupla..."
+                            onchange="updateManualTeam('${groupKey}', ${idx}, this.value)"
+                            class="w-full bg-[#F5F5F7] border border-black/[0.06] focus:bg-white focus:border-[#0055D4] focus:ring-4 focus:ring-[#0055D4]/10 rounded-xl px-3.5 py-2 text-sm font-medium text-[#1D1D1F] outline-none transition">
+                    </div>
+                `).join('');
+
+                container.innerHTML += `
+                    <div class="apple-card overflow-hidden">
+                        <div class="px-5 py-3.5 border-b border-black/[0.06] flex items-center justify-between">
+                            <span class="text-sm font-bold text-[#1D1D1F] flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#0055D4]"></span>
+                                Grupo ${groupKey}
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FFCC00]/30 text-[#1D1D1F]">3 duplas</span>
+                        </div>
+                        <div class="p-5 space-y-3">${inputsHTML}</div>
+                    </div>
+                `;
+            });
+        }
+
+        window.updateManualTeam = function(groupKey, teamIdx, value) {
+            if (!isOrganizer) return;
+            state.manualGroups[groupKey][teamIdx] = value.trim();
+            saveState();
+        };
+
+        window.fillSampleTeams = function() {
+            if (!isOrganizer) return;
+            state.manualGroups = JSON.parse(JSON.stringify(DEFAULT_STATE.manualGroups));
+            saveState();
+            renderManualGroups();
+            showToast('Duplas de exemplo preenchidas!');
+        };
+
+        window.confirmGroupsSetup = function() {
+            if (!isOrganizer) return;
+            const allTeams = Object.values(state.manualGroups).flat().map(t => t.trim());
+            if (allTeams.some(t => t === '')) {
+                showToast('Preencha o nome de todas as 12 duplas!', true);
+                return;
+            }
+            const uniqueTeams = new Set(allTeams.map(t => t.toLowerCase()));
+            if (uniqueTeams.size !== 12) {
+                showToast('Existem duplas com nomes repetidos!', true);
+                return;
+            }
+
+            openModal('Publicar Grupos?', 'Isso atualizará os confrontos e reiniciará os placares ao vivo.', () => {
+                ['A', 'B', 'C', 'D'].forEach(key => {
+                    const [t1, t2, t3] = state.manualGroups[key].map(t => t.trim());
+                    state.groups[key] = [{ name: t1, order: 1 }, { name: t2, order: 2 }, { name: t3, order: 3 }];
+                    state.groupMatches[key] = [
+                        { id: `${key}1`, round: 1, home: t1, away: t2, homeScore: '', awayScore: '', date: '', time: '', wo: null, finished: false, timeline: [], lastPoint: null },
+                        { id: `${key}2`, round: 2, home: t3, away: t1, homeScore: '', awayScore: '', date: '', time: '', wo: null, finished: false, timeline: [], lastPoint: null },
+                        { id: `${key}3`, round: 3, home: t2, away: t3, homeScore: '', awayScore: '', date: '', time: '', wo: null, finished: false, timeline: [], lastPoint: null }
+                    ];
+                });
+
+                state.knockout = JSON.parse(JSON.stringify(DEFAULT_STATE.knockout));
+                state.liveMatch = null;
+                state.configured = true;
+                saveState();
+                showToast('Grupos publicados ao vivo!');
+                switchTab('groups');
+            });
+        };
+
+        // ==========================================
+        // 2. FASE DE GRUPOS
+        // ==========================================
+        function calculateGroupStandings(groupKey) {
+            const teams = state.groups[groupKey].map(t => ({
+                name: t.name, order: t.order || 1, j: 0, v: 0, d: 0, pp: 0, pc: 0, sp: 0
+            }));
+
+            const matches = state.groupMatches[groupKey];
+            const validMatches = [];
+
+            matches.forEach(m => {
+                if (m.homeScore !== '' && m.awayScore !== '' && !isNaN(m.homeScore) && !isNaN(m.awayScore)) {
+                    const hs = parseInt(m.homeScore, 10);
+                    const as = parseInt(m.awayScore, 10);
+                    validMatches.push({ home: m.home, away: m.away, hs, as });
+
+                    const homeTeam = teams.find(t => t.name === m.home);
+                    const awayTeam = teams.find(t => t.name === m.away);
+
+                    homeTeam.j++; awayTeam.j++;
+                    homeTeam.pp += hs; homeTeam.pc += as;
+                    awayTeam.pp += as; awayTeam.pc += hs;
+
+                    if (hs > as) { homeTeam.v++; awayTeam.d++; }
+                    else if (as > hs) { awayTeam.v++; homeTeam.d++; }
+                }
+            });
+
+            teams.forEach(t => t.sp = t.pp - t.pc);
+
+            teams.sort((a, b) => {
+                if (b.v !== a.v) return b.v - a.v;
+                if (b.pp !== a.pp) return b.pp - a.pp;
+
+                const h2h = validMatches.find(m => (m.home === a.name && m.away === b.name) || (m.home === b.name && m.away === a.name));
+                if (h2h) {
+                    if (h2h.home === a.name && h2h.hs !== h2h.as) return h2h.as - h2h.hs;
+                    if (h2h.home === b.name && h2h.hs !== h2h.as) return h2h.hs - h2h.as;
+                }
+
+                if (b.sp !== a.sp) return b.sp - a.sp;
+                return a.order - b.order;
+            });
+
+            return teams;
+        }
+
+        window.updateGroupScore = function(groupKey, matchIdx, side, value) {
+            if (!isOrganizer) return;
+            const m = state.groupMatches[groupKey][matchIdx];
+            const prevVal = m[side] === '' ? 0 : parseInt(m[side], 10);
+            const cleanVal = value === '' ? '' : Math.max(0, parseInt(value, 10));
+            m.wo = null;
+            m[side] = isNaN(cleanVal) ? '' : cleanVal;
+
+            if (typeof m[side] === 'number' && m[side] > prevVal) {
+                const diff = m[side] - prevVal;
+                if (!Array.isArray(m.timeline)) m.timeline = [];
+                const code = side === 'homeScore' ? 'H' : 'A';
+                for (let i = 0; i < diff; i++) m.timeline.push(code);
+                m.lastPoint = side === 'homeScore' ? 'home' : 'away';
+            }
+
+            saveState();
+            renderAllViews();
+        };
+
+        window.updateGroupMeta = function(groupKey, matchIdx, field, value) {
+            if (!isOrganizer) return;
+            state.groupMatches[groupKey][matchIdx][field] = value;
+            saveState();
+        };
+
+        function renderGroups() {
+            const container = document.getElementById('groups-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            ['A', 'B', 'C', 'D'].forEach(g => {
+                const standings = calculateGroupStandings(g);
+                const matches = state.groupMatches[g].filter(m => !filterOnlyFavorites || isFavorite('group', m.id));
+
+                if (filterOnlyFavorites && matches.length === 0) return;
+
+                const rowsHTML = standings.map((t, idx) => {
+                    const isQualified = idx < 2;
+                    return `
+                        <tr class="border-b border-black/[0.05] last:border-0 ${isQualified ? 'bg-[#0055D4]/[0.04]' : 'bg-white'}">
+                            <td class="py-3 pl-5 pr-2 font-bold text-xs ${isQualified ? 'text-[#0055D4]' : 'text-[#86868B]'}">${idx + 1}º</td>
+                            <td class="py-3 px-2 font-semibold text-sm text-[#1D1D1F] flex items-center gap-2">
+                                <span class="w-1.5 h-4 rounded-full ${isQualified ? 'bg-[#FFCC00]' : 'bg-transparent'}"></span>
+                                <span class="truncate">${t.name}</span>
+                            </td>
+                            <td class="py-3 px-2 text-center font-bold text-sm text-[#0055D4]">${t.v}</td>
+                            <td class="py-3 px-2 text-center font-semibold text-sm text-[#1D1D1F]">${t.pp}</td>
+                            <td class="py-3 px-2 text-center text-xs text-[#86868B]">${t.j}</td>
+                            <td class="py-3 px-2 text-center text-xs text-[#86868B]">${t.d}</td>
+                            <td class="py-3 px-2 text-center text-xs text-[#86868B]">${t.pc}</td>
+                            <td class="py-3 pl-2 pr-5 text-center text-xs font-semibold ${t.sp > 0 ? 'text-[#34C759]' : (t.sp < 0 ? 'text-[#FF3B30]' : 'text-[#86868B]')}">${t.sp > 0 ? '+'+t.sp : t.sp}</td>
+                        </tr>
+                    `;
+                }).join('');
+
+                const matchesHTML = matches.map((m) => {
+                    const origIdx = state.groupMatches[g].findIndex(item => item.id === m.id);
+                    const hs = m.homeScore !== '' ? parseInt(m.homeScore) : null;
+                    const as = m.awayScore !== '' ? parseInt(m.awayScore) : null;
+                    const homeWon = hs !== null && as !== null && hs > as;
+                    const awayWon = hs !== null && as !== null && as > hs;
+                    const isLive = state.liveMatch && state.liveMatch.type === 'group' && state.liveMatch.id === m.id;
+                    const fav = isFavorite('group', m.id);
+                    const gObj = getMatchObjectByRef('group', m.id);
+                    const gCut = gObj ? evaluateMatchCutOff(gObj) : { reachedCutOff: false, pointAlert: null };
+
+                    const metaDisplay = isOrganizer
+                        ? `<div class="flex flex-wrap items-center gap-1.5" onclick="event.stopPropagation()">
+                            ${gCut.pointAlert ? `<span class="bg-[#FFCC00] text-[#1D1D1F] text-[10px] font-extrabold px-2 py-0.5 rounded-full">🔥 ${gCut.pointAlert.type}</span>` : ''}
+                            ${gCut.reachedCutOff && !m.finished ? `<button onclick="finishMatch('group', '${m.id}', event)" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#34C759] text-white shadow-xs">✓ Encerrar</button>` : ''}
+                            ${m.finished ? `<span class="bg-[#34C759]/15 text-[#1E8E3E] text-[10px] font-bold px-2 py-0.5 rounded-full">✓ Encerrada</span>` : ''}
+                            <button onclick="toggleLiveMatch('group', '${m.id}', event)" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold transition ${isLive ? 'bg-[#FF3B30] text-white' : 'bg-black/[0.06] text-[#6E6E73] hover:bg-black/[0.1]'}">
+                                ${isLive ? '● AO VIVO' : 'Ao Vivo'}
+                            </button>
+                            <input type="date" value="${m.date || ''}" onchange="updateGroupMeta('${g}', ${origIdx}, 'date', this.value)"
+                                class="bg-white border border-black/10 rounded-lg px-1.5 py-0.5 text-[11px] font-medium text-[#1D1D1F] outline-none">
+                            <input type="time" value="${m.time || ''}" onchange="updateGroupMeta('${g}', ${origIdx}, 'time', this.value)"
+                                class="bg-white border border-black/10 rounded-lg px-1.5 py-0.5 text-[11px] font-medium text-[#1D1D1F] outline-none">
+                           </div>`
+                        : `<div class="flex flex-wrap items-center gap-1.5">
+                            ${isLive ? '<span class="inline-flex items-center gap-1 bg-[#FF3B30] text-white text-[10px] font-bold px-2 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>AO VIVO</span>' : ''}
+                            ${gCut.pointAlert ? `<span class="bg-[#FFCC00] text-[#1D1D1F] text-[10px] font-extrabold px-2 py-0.5 rounded-full">🔥 ${gCut.pointAlert.type}</span>` : ''}
+                            ${m.finished ? '<span class="bg-[#34C759]/15 text-[#1E8E3E] text-[10px] font-bold px-2 py-0.5 rounded-full">Encerrada</span>' : ''}
+                            ${m.wo ? '<span class="bg-amber-100 text-amber-900 text-[10px] font-bold px-2 py-0.5 rounded-full">W.O.</span>' : ''}
+                            <span class="text-[11px] font-medium text-[#86868B]">${m.date ? formatShortDate(m.date) + ' · ' : ''}${m.time || 'A definir'}</span>
+                           </div>`;
+
+                    const scoreDisplay = isOrganizer
+                        ? `<div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
+                            <input type="number" min="0" placeholder="-" value="${m.homeScore}"
+                                onchange="updateGroupScore('${g}', ${origIdx}, 'homeScore', this.value)"
+                                class="w-11 h-8 text-center bg-white border border-black/15 focus:border-[#0055D4] rounded-xl text-sm font-bold text-[#1D1D1F] outline-none">
+                            <span class="text-[#86868B] text-xs font-bold">×</span>
+                            <input type="number" min="0" placeholder="-" value="${m.awayScore}"
+                                onchange="updateGroupScore('${g}', ${origIdx}, 'awayScore', this.value)"
+                                class="w-11 h-8 text-center bg-white border border-black/15 focus:border-[#0055D4] rounded-xl text-sm font-bold text-[#1D1D1F] outline-none">
+                           </div>`
+                        : `<div class="flex items-center gap-1.5 shrink-0 bg-white border ${isLive ? 'border-[#FF3B30]/50 ring-2 ring-[#FF3B30]/15' : 'border-black/[0.08]'} px-3 py-1 rounded-xl shadow-xs">
+                            <span class="text-sm font-bold tabular-nums ${homeWon ? 'text-[#0055D4]' : 'text-[#1D1D1F]'}">${m.homeScore !== '' ? m.homeScore : '-'}</span>
+                            <span class="text-[#86868B] text-xs font-semibold">×</span>
+                            <span class="text-sm font-bold tabular-nums ${awayWon ? 'text-[#0055D4]' : 'text-[#1D1D1F]'}">${m.awayScore !== '' ? m.awayScore : '-'}</span>
+                           </div>`;
+
+                    return `
+                        <div onclick="openMatchDetail('group', '${m.id}')" class="cursor-pointer ${isLive ? 'bg-[#FF3B30]/[0.04] border-[#FF3B30]/30' : 'bg-[#F5F5F7]/80 hover:bg-[#F5F5F7] border-black/[0.05]'} border rounded-2xl px-3.5 py-2.5 space-y-2 transition">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <button onclick="toggleFavorite('group', '${m.id}', event)" class="text-sm leading-none transition ${fav ? 'text-[#FF9500]' : 'text-black/25 hover:text-[#FF9500]'}" title="Favoritar jogo">${fav ? '★' : '☆'}</button>
+                                    <span class="text-[10px] font-bold uppercase text-[#0055D4] bg-[#0055D4]/10 px-2 py-0.5 rounded-full">J${m.round}</span>
+                                    ${m.wo && isOrganizer ? '<span class="bg-amber-100 text-amber-900 text-[10px] font-bold px-2 py-0.5 rounded-full">W.O.</span>' : ''}
+                                </div>
+                                ${metaDisplay}
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="flex-1 text-right text-xs sm:text-sm ${homeWon ? 'font-bold text-[#0055D4]' : 'font-medium text-[#1D1D1F]'} truncate">
+                                    ${m.lastPoint === 'home' ? '<span class="text-[11px] mr-1" title="Último ponto">🏐</span>' : ''}${m.home}
+                                </span>
+                                ${scoreDisplay}
+                                <span class="flex-1 text-left text-xs sm:text-sm ${awayWon ? 'font-bold text-[#0055D4]' : 'font-medium text-[#1D1D1F]'} truncate">
+                                    ${m.away}${m.lastPoint === 'away' ? '<span class="text-[11px] ml-1" title="Último ponto">🏐</span>' : ''}
+                                </span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                container.innerHTML += `
+                    <div class="apple-card overflow-hidden flex flex-col">
+                        <div class="px-5 py-4 border-b border-black/[0.06] flex items-center justify-between bg-white">
+                            <h3 class="font-bold text-[#1D1D1F] tracking-tight flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#0055D4]"></span>
+                                Grupo ${g}
+                            </h3>
+                            <span class="text-[11px] bg-[#FFCC00]/30 text-[#1D1D1F] px-2.5 py-0.5 rounded-full font-semibold">Top 2 Classificam</span>
+                        </div>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-black/[0.05] text-[10px] font-semibold uppercase text-[#86868B] bg-[#F5F5F7]/60">
+                                        <th class="py-2.5 pl-5 pr-2 w-8">#</th>
+                                        <th class="py-2.5 px-2">Dupla</th>
+                                        <th class="py-2.5 px-2 text-center text-[#0055D4]">V</th>
+                                        <th class="py-2.5 px-2 text-center text-[#1D1D1F]">PTS</th>
+                                        <th class="py-2.5 px-2 text-center">J</th>
+                                        <th class="py-2.5 px-2 text-center">D</th>
+                                        <th class="py-2.5 px-2 text-center">PC</th>
+                                        <th class="py-2.5 pl-2 pr-5 text-center">SP</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${rowsHTML}</tbody>
+                            </table>
+                        </div>
+
+                        <div class="p-4 bg-white border-t border-black/[0.05] space-y-2.5 mt-auto">
+                            <div class="flex items-center justify-between px-1">
+                                <span class="text-[11px] font-semibold text-[#86868B]">Partidas · Toque para detalhes</span>
+                            </div>
+                            ${matchesHTML}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function generateVolleySet(targetPts) {
+            const winA = Math.random() > 0.5;
+            const loserPts = Math.floor(Math.random() * (targetPts + 1));
+            const winnerPts = loserPts >= targetPts - 1 ? loserPts + 2 : targetPts;
+            return winA ? [winnerPts, loserPts] : [loserPts, winnerPts];
+        }
+
+        window.simulateGroupStage = function() {
+            if (!isOrganizer) return;
+            ['A', 'B', 'C', 'D'].forEach(g => {
+                state.groupMatches[g].forEach(m => {
+                    const [s1, s2] = generateVolleySet(21);
+                    m.homeScore = s1;
+                    m.awayScore = s2;
+                    m.wo = null;
+                    m.lastPoint = s1 > s2 ? 'home' : 'away';
+                });
+            });
+            saveState();
+            renderAllViews();
+            showToast('Sets de 21 pontos simulados!');
+        };
+
+        // ==========================================
+        // 3. ELIMINATÓRIAS
+        // ==========================================
+        function getBestOfThreeResult(matchData, homeName, awayName) {
+            if (!homeName || !awayName || homeName.startsWith('1º') || homeName.startsWith('2º') || homeName.startsWith('Venc') || homeName.startsWith('Perd')) {
+                return { winner: null, loser: null, homeSets: 0, awaySets: 0, needsTieBreak: false };
+            }
+
+            let homeSets = 0;
+            let awaySets = 0;
+
+            if (matchData.s1Home !== '' && matchData.s1Away !== '') {
+                const s1h = parseInt(matchData.s1Home, 10);
+                const s1a = parseInt(matchData.s1Away, 10);
+                if (s1h > s1a) homeSets++;
+                else if (s1a > s1h) awaySets++;
+            }
+
+            if (matchData.s2Home !== '' && matchData.s2Away !== '') {
+                const s2h = parseInt(matchData.s2Home, 10);
+                const s2a = parseInt(matchData.s2Away, 10);
+                if (s2h > s2a) homeSets++;
+                else if (s2a > s2h) awaySets++;
+            }
+
+            const needsTieBreak = (homeSets === 1 && awaySets === 1);
+
+            if (needsTieBreak && matchData.s3Home !== '' && matchData.s3Away !== '') {
+                const s3h = parseInt(matchData.s3Home, 10);
+                const s3a = parseInt(matchData.s3Away, 10);
+                if (s3h > s3a) homeSets++;
+                else if (s3a > s3h) awaySets++;
+            }
+
+            let winner = null;
+            let loser = null;
+            if (homeSets === 2) { winner = homeName; loser = awayName; }
+            else if (awaySets === 2) { winner = awayName; loser = homeName; }
+
+            return { winner, loser, homeSets, awaySets, needsTieBreak };
+        }
+
+        window.updateKnockoutScore = function(matchId, field, value) {
+            if (!isOrganizer) return;
+            const m = state.knockout[matchId];
+            const prevVal = m[field] === '' ? 0 : parseInt(m[field], 10);
+            const cleanVal = value === '' ? '' : Math.max(0, parseInt(value, 10));
+            m.wo = null;
+            m[field] = isNaN(cleanVal) ? '' : cleanVal;
+
+            if (typeof m[field] === 'number' && m[field] > prevVal) {
+                const setNum = field.charAt(1);
+                const isHome = field.includes('Home');
+                const tlKey = `s${setNum}Timeline`;
+                if (!Array.isArray(m[tlKey])) m[tlKey] = [];
+                const diff = m[field] - prevVal;
+                for (let i = 0; i < diff; i++) m[tlKey].push(isHome ? 'H' : 'A');
+                m.lastPoint = isHome ? 'home' : 'away';
+                m.activeSet = parseInt(setNum, 10);
+            }
+
+            saveState();
+            renderAllViews();
+        };
+
+        window.updateKnockoutMeta = function(matchId, field, value) {
+            if (!isOrganizer) return;
+            state.knockout[matchId][field] = value;
+            saveState();
+        };
+
+        function isGroupCompleted(groupKey) {
+            return state.groupMatches[groupKey].every(m => m.homeScore !== '' && m.awayScore !== '');
+        }
+
+        function getKnockoutBracketData() {
+            const doneA = isGroupCompleted('A');
+            const doneB = isGroupCompleted('B');
+            const doneC = isGroupCompleted('C');
+            const doneD = isGroupCompleted('D');
+
+            const stA = doneA ? calculateGroupStandings('A') : [];
+            const stB = doneB ? calculateGroupStandings('B') : [];
+            const stC = doneC ? calculateGroupStandings('C') : [];
+            const stD = doneD ? calculateGroupStandings('D') : [];
+
+            const qf1Home = doneA ? stA[0].name : '1º Grupo A';
+            const qf1Away = doneB ? stB[1].name : '2º Grupo B';
+            const qf2Home = doneC ? stC[0].name : '1º Grupo C';
+            const qf2Away = doneD ? stD[1].name : '2º Grupo D';
+            const qf3Home = doneB ? stB[0].name : '1º Grupo B';
+            const qf3Away = doneA ? stA[1].name : '2º Grupo A';
+            const qf4Home = doneD ? stD[0].name : '1º Grupo D';
+            const qf4Away = doneC ? stC[1].name : '2º Grupo C';
+
+            const resQF1 = getBestOfThreeResult(state.knockout.qf1, qf1Home, qf1Away);
+            const resQF2 = getBestOfThreeResult(state.knockout.qf2, qf2Home, qf2Away);
+            const resQF3 = getBestOfThreeResult(state.knockout.qf3, qf3Home, qf3Away);
+            const resQF4 = getBestOfThreeResult(state.knockout.qf4, qf4Home, qf4Away);
+
+            const sf1Home = resQF1.winner || 'Venc. Quartas 1';
+            const sf1Away = resQF3.winner || 'Venc. Quartas 3';
+            const sf2Home = resQF2.winner || 'Venc. Quartas 2';
+            const sf2Away = resQF4.winner || 'Venc. Quartas 4';
+
+            const resSF1 = getBestOfThreeResult(state.knockout.sf1, sf1Home, sf1Away);
+            const resSF2 = getBestOfThreeResult(state.knockout.sf2, sf2Home, sf2Away);
+
+            const finHome = resSF1.winner || 'Venc. Semi 1';
+            const finAway = resSF2.winner || 'Venc. Semi 2';
+            const resFinal = getBestOfThreeResult(state.knockout.final, finHome, finAway);
+
+            const thirdHome = resSF1.loser || 'Perd. Semi 1';
+            const thirdAway = resSF2.loser || 'Perd. Semi 2';
+            const resThird = getBestOfThreeResult(state.knockout.third, thirdHome, thirdAway);
+
+            return {
+                qf1Home, qf1Away, resQF1, qf2Home, qf2Away, resQF2,
+                qf3Home, qf3Away, resQF3, qf4Home, qf4Away, resQF4,
+                sf1Home, sf1Away, resSF1, sf2Home, sf2Away, resSF2,
+                finHome, finAway, resFinal, thirdHome, thirdAway, resThird
+            };
+        }
+
+        function renderKnockout() {
+            const container = document.getElementById('bracket-container');
+            if (!container) return;
+
+            let allGroupMatchesPlayed = true;
+            ['A', 'B', 'C', 'D'].forEach(g => {
+                state.groupMatches[g].forEach(m => {
+                    if (m.homeScore === '' || m.awayScore === '') allGroupMatchesPlayed = false;
+                });
+            });
+
+            const badge = document.getElementById('knockout-status-badge');
+            if (badge) {
+                if (allGroupMatchesPlayed) {
+                    badge.textContent = 'Grupos Concluídos · Chave Oficial';
+                    badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#34C759]/15 text-[#1E8E3E]';
+                } else {
+                    badge.textContent = 'Parcial · Conclua os grupos';
+                    badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FF9500]/15 text-[#B26A00]';
+                }
+            }
+
+            const ko = getKnockoutBracketData();
+
+            const buildCard = (id, label, home, away, result, setPts = 15, tbPts = 10, isHighlight = false) => {
+                if (filterOnlyFavorites && !isFavorite('knockout', id)) return '';
+                const data = state.knockout[id];
+                const homeWon = result.winner === home;
+                const awayWon = result.winner === away;
+                const isLive = state.liveMatch && state.liveMatch.type === 'knockout' && state.liveMatch.id === id;
+                const fav = isFavorite('knockout', id);
+                const kObj = getMatchObjectByRef('knockout', id);
+                const kCut = kObj ? evaluateMatchCutOff(kObj) : { reachedCutOff: false, pointAlert: null };
+
+                const metaBlock = isOrganizer
+                    ? `<div class="flex flex-wrap items-center gap-1" onclick="event.stopPropagation()">
+                        ${kCut.pointAlert ? `<span class="bg-[#FFCC00] text-[#1D1D1F] text-[10px] font-extrabold px-2 py-0.5 rounded-full">🔥 ${kCut.pointAlert.type}</span>` : ''}
+                        ${kCut.reachedCutOff && !data.finished ? `<button onclick="finishMatch('knockout', '${id}', event)" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#34C759] text-white">✓ Encerrar</button>` : ''}
+                        ${data.finished ? `<span class="bg-[#34C759]/15 text-[#1E8E3E] text-[10px] font-bold px-2 py-0.5 rounded-full">✓ Encerrada</span>` : ''}
+                        <button onclick="toggleLiveMatch('knockout', '${id}', event)" class="px-2 py-0.5 rounded-full text-[10px] font-bold transition ${isLive ? 'bg-[#FF3B30] text-white' : 'bg-black/[0.06] text-[#6E6E73]'}">
+                            ${isLive ? '● AO VIVO' : 'Ao Vivo'}
+                        </button>
+                        <input type="date" value="${data.date || ''}" onchange="updateKnockoutMeta('${id}', 'date', this.value)" class="bg-[#F5F5F7] border border-black/10 rounded-lg px-1.5 py-0.5 text-[10px] font-semibold outline-none">
+                        <input type="time" value="${data.time || ''}" onchange="updateKnockoutMeta('${id}', 'time', this.value)" class="bg-[#F5F5F7] border border-black/10 rounded-lg px-1.5 py-0.5 text-[10px] font-semibold outline-none">
+                       </div>`
+                    : `<div class="flex flex-wrap items-center gap-1.5">
+                        ${isLive ? '<span class="inline-flex items-center gap-1 bg-[#FF3B30] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">● AO VIVO</span>' : ''}
+                        ${kCut.pointAlert ? `<span class="bg-[#FFCC00] text-[#1D1D1F] text-[10px] font-extrabold px-2 py-0.5 rounded-full">🔥 ${kCut.pointAlert.type}</span>` : ''}
+                        ${data.finished ? '<span class="bg-[#34C759]/15 text-[#1E8E3E] text-[10px] font-bold px-2 py-0.5 rounded-full">Encerrada</span>' : ''}
+                        ${data.wo ? '<span class="bg-amber-100 text-amber-900 text-[10px] font-bold px-2 py-0.5 rounded-full">W.O.</span>' : ''}
+                        <span class="text-[11px] font-medium text-[#86868B]">${data.date ? formatShortDate(data.date) + ' · ' : ''}${data.time || ''}</span>
+                       </div>`;
+
+                const renderSetCell = (field, val, isTb = false) => {
+                    if (isOrganizer) {
+                        return `<input type="number" min="0" placeholder="-" value="${val}" onclick="event.stopPropagation()" onchange="updateKnockoutScore('${id}', '${field}', this.value)"
+                            class="w-9 h-8 text-center ${isTb ? 'bg-[#FFCC00]/20 border border-[#FFCC00]' : 'bg-[#F5F5F7] border border-black/10'} focus:bg-white focus:border-[#0055D4] rounded-xl text-xs font-bold outline-none">`;
+                    }
+                    return `<span class="w-9 h-8 flex items-center justify-center rounded-xl ${isTb ? 'bg-[#FFCC00]/25 text-[#1D1D1F]' : 'bg-[#F5F5F7] text-[#1D1D1F]'} text-xs font-bold tabular-nums">${val !== '' ? val : '-'}</span>`;
+                };
+
+                return `
+                    <div onclick="openMatchDetail('knockout', '${id}')" class="cursor-pointer apple-card p-4 space-y-3 transition hover:shadow-md ${isHighlight ? 'ring-2 ring-[#0055D4]/30' : ''} ${isLive ? 'ring-2 ring-[#FF3B30]/40' : ''}">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-black/[0.05]">
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="toggleFavorite('knockout', '${id}', event)" class="text-sm leading-none ${fav ? 'text-[#FF9500]' : 'text-black/25 hover:text-[#FF9500]'}">${fav ? '★' : '☆'}</button>
+                                <span class="text-[11px] font-bold uppercase tracking-wider ${isHighlight ? 'text-[#0055D4]' : 'text-[#6E6E73]'}">${label}</span>
+                            </div>
+                            ${metaBlock}
+                        </div>
+
+                        <div class="flex items-center justify-end gap-1.5 text-[10px] font-semibold text-[#86868B] pr-0.5">
+                            <span class="w-9 text-center">S1</span>
+                            <span class="w-9 text-center">S2</span>
+                            ${result.needsTieBreak ? `<span class="w-9 text-center text-[#0055D4]">TB</span>` : ''}
+                            <span class="w-8 text-center">Sets</span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 ${homeWon ? 'text-[#0055D4] font-bold' : 'text-[#1D1D1F] font-semibold'}">
+                            <span class="text-xs sm:text-sm truncate flex-1">${data.lastPoint === 'home' ? '🏐 ' : ''}${home}</span>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                ${renderSetCell('s1Home', data.s1Home)}
+                                ${renderSetCell('s2Home', data.s2Home)}
+                                ${result.needsTieBreak ? renderSetCell('s3Home', data.s3Home, true) : ''}
+                                <span class="w-8 h-8 flex items-center justify-center rounded-xl bg-[#0055D4]/10 text-[#0055D4] font-extrabold text-sm">${result.homeSets}</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 ${awayWon ? 'text-[#0055D4] font-bold' : 'text-[#1D1D1F] font-semibold'}">
+                            <span class="text-xs sm:text-sm truncate flex-1">${data.lastPoint === 'away' ? '🏐 ' : ''}${away}</span>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                ${renderSetCell('s1Away', data.s1Away)}
+                                ${renderSetCell('s2Away', data.s2Away)}
+                                ${result.needsTieBreak ? renderSetCell('s3Away', data.s3Away, true) : ''}
+                                <span class="w-8 h-8 flex items-center justify-center rounded-xl bg-[#0055D4]/10 text-[#0055D4] font-extrabold text-sm">${result.awaySets}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            };
+
+            container.innerHTML = `
+                <div class="space-y-4">
+                    <div class="text-xs font-bold uppercase tracking-widest text-[#86868B] px-2">Quartas · 15/15/10</div>
+                    ${buildCard('qf1', 'Quartas 1 · 1ºA × 2ºB', ko.qf1Home, ko.qf1Away, ko.resQF1, 15, 10)}
+                    ${buildCard('qf2', 'Quartas 2 · 1ºC × 2ºD', ko.qf2Home, ko.qf2Away, ko.resQF2, 15, 10)}
+                    ${buildCard('qf3', 'Quartas 3 · 1ºB × 2ºA', ko.qf3Home, ko.qf3Away, ko.resQF3, 15, 10)}
+                    ${buildCard('qf4', 'Quartas 4 · 1ºD × 2ºC', ko.qf4Home, ko.qf4Away, ko.resQF4, 15, 10)}
+                </div>
+
+                <div class="space-y-4 lg:mt-10">
+                    <div class="text-xs font-bold uppercase tracking-widest text-[#86868B] px-2">Semifinais · 21/21/15</div>
+                    ${buildCard('sf1', 'Semifinal 1 · Q1 × Q3', ko.sf1Home, ko.sf1Away, ko.resSF1, 21, 15)}
+                    ${buildCard('sf2', 'Semifinal 2 · Q2 × Q4', ko.sf2Home, ko.sf2Away, ko.resSF2, 21, 15)}
+                </div>
+
+                <div class="space-y-4 lg:mt-6">
+                    <div class="text-xs font-bold uppercase tracking-widest text-[#86868B] px-2">Finais & Pódio</div>
+                    ${ko.resFinal.winner ? `
+                        <div class="bg-gradient-to-br from-[#0055D4] to-[#003380] rounded-[24px] p-5 text-center shadow-lg text-white border border-[#FFCC00]/50">
+                            <div class="text-3xl mb-1">🏆</div>
+                            <div class="text-[11px] font-bold uppercase tracking-widest text-[#FFCC00]">Dupla Campeã</div>
+                            <div class="text-xl font-extrabold mt-1">${ko.resFinal.winner}</div>
+                        </div>
+                    ` : ''}
+                    ${buildCard('final', '🏆 Grande Final · 21/21/15', ko.finHome, ko.finAway, ko.resFinal, 21, 15, true)}
+                    ${buildCard('third', '🥉 Disputa 3º Lugar · 15/15/10', ko.thirdHome, ko.thirdAway, ko.resThird, 15, 10)}
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 4. PROGRAMAÇÃO & GERADOR DE HORÁRIOS
+        // ==========================================
+        function addMinutesToTime(timeStr, minsToAdd) {
+            const [h, m] = timeStr.split(':').map(Number);
+            const total = h * 60 + m + minsToAdd;
+            return `${String(Math.floor(total / 60) % 24).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+        }
+
+        window.autoGenerateSchedule = function() {
+            if (!isOrganizer) return;
+            const startDate = document.getElementById('sched-date').value || '';
+            const startTime = document.getElementById('sched-start').value || '08:00';
+            const durGroup = parseInt(document.getElementById('sched-dur-group').value, 10) || 25;
+            const durKo = parseInt(document.getElementById('sched-dur-ko').value, 10) || 40;
+
+            let currentTime = startTime;
+            for (let roundIdx = 0; roundIdx < 3; roundIdx++) {
+                ['A', 'B', 'C', 'D'].forEach(g => {
+                    const match = state.groupMatches[g][roundIdx];
+                    match.date = startDate;
+                    match.time = currentTime;
+                    currentTime = addMinutesToTime(currentTime, durGroup);
+                });
+            }
+
+            ['qf1', 'qf2', 'qf3', 'qf4', 'sf1', 'sf2', 'third', 'final'].forEach(id => {
+                state.knockout[id].date = startDate;
+                state.knockout[id].time = currentTime;
+                currentTime = addMinutesToTime(currentTime, durKo);
+            });
+
+            saveState();
+            renderSchedule();
+            showToast('Datas e horários publicados ao vivo!');
+        };
+
+        function getAllMatchesList() {
+            const list = [];
+            const ko = getKnockoutBracketData();
+
+            ['A', 'B', 'C', 'D'].forEach(g => {
+                state.groupMatches[g].forEach((m, idx) => {
+                    list.push({
+                        type: 'group', rawId: m.id, groupKey: g, matchIdx: idx,
+                        phase: `Grupo ${g} · J${m.round}`,
+                        home: m.home, away: m.away,
+                        score: (m.homeScore !== '' && m.awayScore !== '') ? `${m.homeScore} × ${m.awayScore}${m.wo ? ' (W.O.)' : ''}` : 'vs',
+                        date: m.date || '', time: m.time || '', wo: m.wo || null,
+                        sortOrder: (m.round * 10) + g.charCodeAt(0)
+                    });
+                });
+            });
+
+            const koItems = [
+                { id: 'qf1', phase: 'Quartas 1', home: ko.qf1Home, away: ko.qf1Away, d: state.knockout.qf1, res: ko.resQF1, order: 101 },
+                { id: 'qf2', phase: 'Quartas 2', home: ko.qf2Home, away: ko.qf2Away, d: state.knockout.qf2, res: ko.resQF2, order: 102 },
+                { id: 'qf3', phase: 'Quartas 3', home: ko.qf3Home, away: ko.qf3Away, d: state.knockout.qf3, res: ko.resQF3, order: 103 },
+                { id: 'qf4', phase: 'Quartas 4', home: ko.qf4Home, away: ko.qf4Away, d: state.knockout.qf4, res: ko.resQF4, order: 104 },
+                { id: 'sf1', phase: 'Semifinal 1', home: ko.sf1Home, away: ko.sf1Away, d: state.knockout.sf1, res: ko.resSF1, order: 201 },
+                { id: 'sf2', phase: 'Semifinal 2', home: ko.sf2Home, away: ko.sf2Away, d: state.knockout.sf2, res: ko.resSF2, order: 202 },
+                { id: 'third', phase: '🥉 3º Lugar', home: ko.thirdHome, away: ko.thirdAway, d: state.knockout.third, res: ko.resThird, order: 301 },
+                { id: 'final', phase: '🏆 Grande Final', home: ko.finHome, away: ko.finAway, d: state.knockout.final, res: ko.resFinal, order: 302 }
+            ];
+
+            koItems.forEach(item => {
+                let scoreStr = 'vs';
+                if (item.d.s1Home !== '' && item.d.s1Away !== '') {
+                    scoreStr = `${item.res.homeSets} × ${item.res.awaySets} sets${item.d.wo ? ' (W.O.)' : ''}`;
+                }
+                list.push({
+                    type: 'knockout', rawId: item.id, matchId: item.id, phase: item.phase,
+                    home: item.home, away: item.away, score: scoreStr,
+                    date: item.d.date || '', time: item.d.time || '', wo: item.d.wo || null,
+                    sortOrder: item.order
+                });
+            });
+
+            list.sort((a, b) => {
+                if (a.date && b.date && a.date !== b.date) return a.date.localeCompare(b.date);
+                if (a.date && !b.date) return -1;
+                if (!a.date && b.date) return 1;
+                if (a.time && b.time && a.time !== b.time) return a.time.localeCompare(b.time);
+                if (a.time && !b.time) return -1;
+                if (!a.time && b.time) return 1;
+                return a.sortOrder - b.sortOrder;
+            });
+
+            return list;
+        }
+
+        function renderSchedule() {
+            const container = document.getElementById('schedule-list-container');
+            if (!container) return;
+            const matches = getAllMatchesList().filter(m => !filterOnlyFavorites || isFavorite(m.type, m.rawId));
+
+            if (matches.length === 0) {
+                container.innerHTML = `<div class="p-8 text-center text-sm text-[#86868B]">Nenhum jogo encontrado neste filtro.</div>`;
+                return;
+            }
+
+            container.innerHTML = matches.map(m => {
+                const isKnockout = m.type === 'knockout';
+                const isLive = state.liveMatch && state.liveMatch.type === m.type && state.liveMatch.id === m.rawId;
+                const fav = isFavorite(m.type, m.rawId);
+
+                const leftControls = isOrganizer
+                    ? `<div class="flex flex-wrap items-center gap-2 shrink-0" onclick="event.stopPropagation()">
+                        <button onclick="toggleFavorite('${m.type}', '${m.rawId}', event)" class="text-base leading-none ${fav ? 'text-[#FF9500]' : 'text-black/25 hover:text-[#FF9500]'}">${fav ? '★' : '☆'}</button>
+                        <input type="date" value="${m.date}" onchange="${m.type === 'group' ? `updateGroupMeta('${m.groupKey}', ${m.matchIdx}, 'date', this.value)` : `updateKnockoutMeta('${m.matchId}', 'date', this.value)`}; renderSchedule();"
+                            class="bg-[#F5F5F7] border border-black/10 rounded-lg px-2 py-1 text-xs font-semibold text-[#1D1D1F] outline-none">
+                        <input type="time" value="${m.time}" onchange="${m.type === 'group' ? `updateGroupMeta('${m.groupKey}', ${m.matchIdx}, 'time', this.value)` : `updateKnockoutMeta('${m.matchId}', 'time', this.value)`}; renderSchedule();"
+                            class="bg-[#F5F5F7] border border-black/10 rounded-lg px-2 py-1 text-xs font-semibold text-[#1D1D1F] outline-none">
+                        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${isKnockout ? 'bg-[#FFCC00]/30 text-[#1D1D1F]' : 'bg-[#0055D4]/10 text-[#0055D4]'}">${m.phase}</span>
+                       </div>`
+                    : `<div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button onclick="toggleFavorite('${m.type}', '${m.rawId}', event)" class="text-base leading-none ${fav ? 'text-[#FF9500]' : 'text-black/25 hover:text-[#FF9500]'}">${fav ? '★' : '☆'}</button>
+                        <span class="text-xs font-bold text-[#1D1D1F] bg-[#F5F5F7] px-2.5 py-1 rounded-full">${m.date ? formatShortDate(m.date) + ' · ' : ''}${m.time || '--:--'}</span>
+                        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${isKnockout ? 'bg-[#FFCC00]/30 text-[#1D1D1F]' : 'bg-[#0055D4]/10 text-[#0055D4]'}">${m.phase}</span>
+                        ${isLive ? '<span class="bg-[#FF3B30] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">● AO VIVO</span>' : ''}
+                       </div>`;
+
+                return `
+                    <div onclick="openMatchDetail('${m.type}', '${m.rawId}')" class="cursor-pointer p-4 sm:px-5 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-[#F5F5F7]/70 transition ${isLive ? 'bg-[#FF3B30]/[0.04]' : ''}">
+                        ${leftControls}
+                        <div class="flex items-center justify-between md:justify-end gap-3 flex-1 min-w-0">
+                            <span class="text-xs sm:text-sm font-semibold text-[#1D1D1F] truncate text-right flex-1">${m.home}</span>
+                            <span class="px-3 py-1 rounded-full ${isLive ? 'bg-[#FF3B30] text-white' : 'bg-[#F5F5F7] text-[#1D1D1F]'} font-bold text-xs shrink-0">${m.score}</span>
+                            <span class="text-xs sm:text-sm font-semibold text-[#1D1D1F] truncate text-left flex-1">${m.away}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.copyScheduleText = function() {
+            const matches = getAllMatchesList();
+            let text = "🏐 *PROGRAMAÇÃO - OPEN VÔLEI DE PRAIA* 🏐\n\n";
+            matches.forEach(m => {
+                const datePart = m.date ? `📅 ${formatShortDate(m.date)} ` : '';
+                const timePart = m.time ? `⏰ ${m.time}` : '⏰ --:--';
+                text += `${datePart}${timePart} · *${m.phase}*: ${m.home} ${m.score} ${m.away}\n`;
+            });
+
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Programação copiada para o WhatsApp!');
+            } catch (err) {
+                showToast('Não foi possível copiar.', true);
+            }
+            document.body.removeChild(textarea);
+        };
+
+        // ==========================================
+        // IMPRESSÃO (POR HORÁRIO OU POR GRUPO)
+        // ==========================================
+        window.printTournament = function(mode) {
+            const printArea = document.getElementById('print-area');
+            if (!printArea) return;
+            const nowStr = new Date().toLocaleDateString('pt-BR');
+
+            const headerHTML = (subtitle) => `
+                <div class="border-b-2 border-[#0047AB] pb-3 mb-5 flex items-center justify-between">
+                    <div>
+                        <h1 class="text-xl font-black text-[#003380] uppercase tracking-tight">Open Vôlei de Praia · 12 Duplas</h1>
+                        <p class="text-xs font-bold text-slate-600">${subtitle}</p>
+                    </div>
+                    <div class="text-right text-[11px] text-slate-500">
+                        <div class="font-bold text-[#0047AB]">Tabela Oficial de Jogos</div>
+                        <div>Emitido em ${nowStr}</div>
+                    </div>
+                </div>
+            `;
+
+            if (mode === 'schedule') {
+                const matches = getAllMatchesList();
+                const rows = matches.map((m, idx) => {
+                    const hasScore = m.score !== 'vs';
+                    const scoreDisplay = hasScore ? m.score : '<span class="text-slate-400 font-normal">[ &nbsp;&nbsp; ] × [ &nbsp;&nbsp; ]</span>';
+                    return `
+                        <tr class="border-b border-slate-300 ${idx % 2 === 1 ? 'bg-slate-50' : ''}">
+                            <td class="py-2 px-2 font-bold text-xs text-center">${formatShortDate(m.date) || '--/--'}</td>
+                            <td class="py-2 px-2 font-extrabold text-xs text-center">${m.time || '--:--'}</td>
+                            <td class="py-2 px-2.5 font-bold text-xs">${m.phase}</td>
+                            <td class="py-2 px-2.5 text-xs font-semibold text-right">${m.home}</td>
+                            <td class="py-2 px-2.5 text-xs font-extrabold text-center whitespace-nowrap">${scoreDisplay}</td>
+                            <td class="py-2 px-2.5 text-xs font-semibold text-left">${m.away}</td>
+                        </tr>
+                    `;
+                }).join('');
+
+                printArea.innerHTML = `
+                    ${headerHTML('Programação Geral por Ordem de Data e Horário')}
+                    <table class="w-full border-collapse border border-slate-300 text-left">
+                        <thead>
+                            <tr class="bg-[#0047AB] text-white text-[11px] uppercase">
+                                <th class="py-2 px-2 text-center w-16">Data</th>
+                                <th class="py-2 px-2 text-center w-16">Hora</th>
+                                <th class="py-2 px-2.5 w-32">Fase / Grupo</th>
+                                <th class="py-2 px-2.5 text-right">Dupla 1</th>
+                                <th class="py-2 px-2.5 text-center w-28">Placar</th>
+                                <th class="py-2 px-2.5 text-left">Dupla 2</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rows}</tbody>
+                    </table>
+                `;
+            } else {
+                const groupsHTML = ['A', 'B', 'C', 'D'].map(g => {
+                    const standings = calculateGroupStandings(g);
+                    const matches = state.groupMatches[g];
+                    const stRows = standings.map((t, i) => `
+                        <tr class="border-b border-slate-200 ${i < 2 ? 'bg-blue-50/60 font-bold' : ''}">
+                            <td class="py-1 px-2 text-[11px]">${i + 1}º</td>
+                            <td class="py-1 px-2 text-[11px] truncate">${t.name}</td>
+                            <td class="py-1 px-1.5 text-[11px] text-center">${t.j}</td>
+                            <td class="py-1 px-1.5 text-[11px] text-center font-extrabold">${t.v}</td>
+                            <td class="py-1 px-1.5 text-[11px] text-center">${t.pp}</td>
+                            <td class="py-1 px-1.5 text-[11px] text-center">${t.sp > 0 ? '+'+t.sp : t.sp}</td>
+                        </tr>
+                    `).join('');
+
+                    const mRows = matches.map(m => {
+                        const hasScore = m.homeScore !== '' && m.awayScore !== '';
+                        const scoreStr = hasScore ? `${m.homeScore} × ${m.awayScore}${m.wo ? ' (WO)' : ''}` : '[ &nbsp; ] × [ &nbsp; ]';
+                        const dtLabel = m.date ? `${formatShortDate(m.date)} ` : '';
+                        return `
+                            <div class="flex items-center justify-between text-[11px] py-1.5 border-b border-slate-200 last:border-0 gap-1">
+                                <span class="text-[10px] font-bold text-slate-600 shrink-0 w-20">${dtLabel}${m.time || '--:--'}</span>
+                                <span class="flex-1 text-right font-semibold truncate">${m.home}</span>
+                                <span class="px-1.5 font-extrabold shrink-0">${scoreStr}</span>
+                                <span class="flex-1 text-left font-semibold truncate">${m.away}</span>
+                            </div>
+                        `;
+                    }).join('');
+
+                    return `
+                        <div class="border border-slate-300 rounded-lg overflow-hidden break-inside-avoid">
+                            <div class="bg-[#0047AB] text-white px-3 py-1.5 text-xs font-extrabold flex justify-between">
+                                <span>GRUPO ${g}</span>
+                                <span class="text-[#FFD100] text-[10px]">Set 21 pts</span>
+                            </div>
+                            <table class="w-full text-left border-b border-slate-300">
+                                <thead>
+                                    <tr class="bg-slate-100 text-[9px] uppercase text-slate-600 border-b border-slate-300">
+                                        <th class="py-1 px-2 w-6">#</th>
+                                        <th class="py-1 px-2">Dupla</th>
+                                        <th class="py-1 px-1.5 text-center">J</th>
+                                        <th class="py-1 px-1.5 text-center">V</th>
+                                        <th class="py-1 px-1.5 text-center">PTS</th>
+                                        <th class="py-1 px-1.5 text-center">SP</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${stRows}</tbody>
+                            </table>
+                            <div class="p-2 bg-white">${mRows}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                const ko = getKnockoutBracketData();
+                const koList = [
+                    { label: 'Quartas 1 (1ºA × 2ºB)', h: ko.qf1Home, a: ko.qf1Away, d: state.knockout.qf1, res: ko.resQF1 },
+                    { label: 'Quartas 2 (1ºC × 2ºD)', h: ko.qf2Home, a: ko.qf2Away, d: state.knockout.qf2, res: ko.resQF2 },
+                    { label: 'Quartas 3 (1ºB × 2ºA)', h: ko.qf3Home, a: ko.qf3Away, d: state.knockout.qf3, res: ko.resQF3 },
+                    { label: 'Quartas 4 (1ºD × 2ºC)', h: ko.qf4Home, a: ko.qf4Away, d: state.knockout.qf4, res: ko.resQF4 },
+                    { label: 'Semifinal 1 (Q1 × Q3)', h: ko.sf1Home, a: ko.sf1Away, d: state.knockout.sf1, res: ko.resSF1 },
+                    { label: 'Semifinal 2 (Q2 × Q4)', h: ko.sf2Home, a: ko.sf2Away, d: state.knockout.sf2, res: ko.resSF2 },
+                    { label: '🥉 3º Lugar', h: ko.thirdHome, a: ko.thirdAway, d: state.knockout.third, res: ko.resThird },
+                    { label: '🏆 Grande Final', h: ko.finHome, a: ko.finAway, d: state.knockout.final, res: ko.resFinal }
+                ];
+
+                const koRows = koList.map(item => {
+                    let scoreStr = '[ &nbsp; ] × [ &nbsp; ]';
+                    if (item.d.s1Home !== '' && item.d.s1Away !== '') {
+                        scoreStr = `${item.res.homeSets} × ${item.res.awaySets} sets${item.d.wo ? ' (WO)' : ''}`;
+                    }
+                    const dtLabel = item.d.date ? `${formatShortDate(item.d.date)} ` : '';
+                    return `
+                        <tr class="border-b border-slate-200 last:border-0">
+                            <td class="py-1.5 px-2 text-[11px] font-bold">${dtLabel}${item.d.time || '--:--'}</td>
+                            <td class="py-1.5 px-2 text-[11px] font-bold text-[#003380]">${item.label}</td>
+                            <td class="py-1.5 px-2 text-[11px] text-right font-semibold">${item.h}</td>
+                            <td class="py-1.5 px-2 text-[11px] text-center font-extrabold">${scoreStr}</td>
+                            <td class="py-1.5 px-2 text-[11px] text-left font-semibold">${item.a}</td>
+                        </tr>
+                    `;
+                }).join('');
+
+                printArea.innerHTML = `
+                    ${headerHTML('Tabelas e Jogos por Grupo e Eliminatórias')}
+                    <div class="grid grid-cols-2 gap-4 mb-5">${groupsHTML}</div>
+                    <div class="border border-slate-300 rounded-lg overflow-hidden break-inside-avoid">
+                        <div class="bg-[#FFD100] text-[#003380] px-3 py-1.5 text-xs font-black uppercase">Fase Eliminatória (Playoffs)</div>
+                        <table class="w-full text-left border-collapse"><tbody>${koRows}</tbody></table>
+                    </div>
+                `;
+            }
+
+            window.print();
+        };
+
+        // ==========================================
+        // GERADOR DE IMAGEM COMPARTILHÁVEL (9:16 E 4:5)
+        // ==========================================
+        let shareFormat = '9:16';
+
+        window.openShareModal = function() {
+            if (!currentDetail) return;
+            const modal = document.getElementById('share-card-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setShareFormat('9:16');
+        };
+
+        window.closeShareModal = function() {
+            const modal = document.getElementById('share-card-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.setShareFormat = function(fmt) {
+            shareFormat = fmt;
+            const btnStory = document.getElementById('btn-format-story');
+            const btnFeed = document.getElementById('btn-format-feed');
+            if (fmt === '9:16') {
+                btnStory.className = 'py-1.5 rounded-[9px] text-xs font-semibold segmented-btn-active transition';
+                btnFeed.className = 'py-1.5 rounded-[9px] text-xs font-semibold text-[#6E6E73] transition';
+            } else {
+                btnFeed.className = 'py-1.5 rounded-[9px] text-xs font-semibold segmented-btn-active transition';
+                btnStory.className = 'py-1.5 rounded-[9px] text-xs font-semibold text-[#6E6E73] transition';
+            }
+            renderShareCanvas();
+        };
+
+        function drawRoundedRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+            ctx.closePath();
+        }
+
+        function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            let line = '';
+            const lines = [];
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+                    lines.push(line.trim());
+                    line = words[n] + ' ';
+                } else {
+                    line = testLine;
+                }
+            }
+            lines.push(line.trim());
+            const totalHeight = lines.length * lineHeight;
+            let startY = y - totalHeight / 2 + lineHeight / 2;
+            lines.forEach((l, i) => ctx.fillText(l, x, startY + i * lineHeight));
+        }
+
+        function renderShareCanvas() {
+            if (!currentDetail) return;
+            const info = getMatchObjectByRef(currentDetail.type, currentDetail.id);
+            if (!info) return;
+
+            const canvas = document.getElementById('share-canvas');
+            const isStory = shareFormat === '9:16';
+            const W = 1080;
+            const H = isStory ? 1920 : 1350;
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+
+            // Fundo degradê Mikasa Royal Navy
+            const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+            bgGrad.addColorStop(0, '#071739');
+            bgGrad.addColorStop(0.5, '#0047AB');
+            bgGrad.addColorStop(1, '#002663');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Detalhes geométricos sutis no fundo
+            ctx.save();
+            ctx.globalAlpha = 0.08;
+            ctx.strokeStyle = '#FFD100';
+            ctx.lineWidth = 18;
+            ctx.beginPath();
+            ctx.arc(W * 0.9, H * 0.14, 260, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(W * 0.1, H * 0.86, 300, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+
+            // Cabeçalho: Bola Mikasa + Título
+            const topY = isStory ? 230 : 135;
+            ctx.fillStyle = '#FFD100';
+            ctx.beginPath();
+            ctx.arc(W / 2, topY, 54, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 6;
+            ctx.stroke();
+
+            ctx.strokeStyle = '#0047AB';
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.arc(W / 2, topY, 38, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(W / 2 - 38, topY);
+            ctx.lineTo(W / 2 + 38, topY);
+            ctx.stroke();
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.textAlign = 'center';
+            ctx.font = '800 46px Inter, sans-serif';
+            ctx.fillText('OPEN VÔLEI DE PRAIA', W / 2, topY + 115);
+
+            ctx.fillStyle = '#FFD100';
+            ctx.font = '700 28px Inter, sans-serif';
+            ctx.fillText('TORNEIO MUNICIPAL • FRUTUOSO GOMES - RN', W / 2, topY + 162);
+
+            // Card Principal Central (estilo Apple Glass escuro)
+            const cardX = 75;
+            const cardW = W - 150;
+            const cardH = isStory ? 960 : 760;
+            const cardY = (H - cardH) / 2 + 30;
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.97)';
+            drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 48);
+            ctx.fill();
+
+            // Pílula de Fase + Status
+            const isLive = state.liveMatch && state.liveMatch.type === info.type && state.liveMatch.id === info.id;
+            const statusText = isLive ? `● AO VIVO  •  ${info.phase.toUpperCase()}` : (info.finished ? `ENCERRADO  •  ${info.phase.toUpperCase()}` : info.phase.toUpperCase());
+            ctx.fillStyle = isLive ? '#FF3B30' : '#0055D4';
+            drawRoundedRect(ctx, W / 2 - 270, cardY + 55, 540, 56, 28);
+            ctx.fill();
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '800 24px Inter, sans-serif';
+            ctx.fillText(statusText, W / 2, cardY + 91);
+
+            // Data e Horário
+            const dateTimeText = `${info.date ? formatShortDate(info.date) + '  •  ' : ''}${info.time || 'Horário a definir'}`;
+            ctx.fillStyle = '#6E6E73';
+            ctx.font = '600 28px Inter, sans-serif';
+            ctx.fillText(dateTimeText, W / 2, cardY + 160);
+
+            // Placar Central e Nomes das Duplas
+            let scoreH = '-', scoreA = '-', setsLine = info.formatLabel;
+            if (info.type === 'group') {
+                scoreH = info.data.homeScore !== '' ? String(info.data.homeScore) : '-';
+                scoreA = info.data.awayScore !== '' ? String(info.data.awayScore) : '-';
+                if (info.wo) setsLine = 'Vitória por W.O.';
+            } else {
+                const hasAnySet = info.data.s1Home !== '' || info.data.s1Away !== '';
+                scoreH = hasAnySet ? String(info.result.homeSets) : '-';
+                scoreA = hasAnySet ? String(info.result.awaySets) : '-';
+                const parts = [];
+                if (info.data.s1Home !== '' || info.data.s1Away !== '') parts.push(`1º Set: ${info.data.s1Home || 0}×${info.data.s1Away || 0}`);
+                if (info.data.s2Home !== '' || info.data.s2Away !== '') parts.push(`2º Set: ${info.data.s2Home || 0}×${info.data.s2Away || 0}`);
+                if (info.data.s3Home !== '' || info.data.s3Away !== '') parts.push(`TB: ${info.data.s3Home || 0}×${info.data.s3Away || 0}`);
+                setsLine = parts.length ? parts.join('   |   ') : info.formatLabel;
+            }
+
+            const centerY = cardY + cardH * 0.50;
+
+            // Caixa do Placar
+            ctx.fillStyle = '#F5F5F7';
+            drawRoundedRect(ctx, W / 2 - 170, centerY - 85, 340, 170, 36);
+            ctx.fill();
+
+            ctx.fillStyle = '#1D1D1F';
+            ctx.font = '800 96px Inter, sans-serif';
+            ctx.fillText(scoreH, W / 2 - 88, centerY + 34);
+            ctx.fillText(scoreA, W / 2 + 88, centerY + 34);
+
+            ctx.fillStyle = '#86868B';
+            ctx.font = '700 44px Inter, sans-serif';
+            ctx.fillText('×', W / 2, centerY + 16);
+
+            // Nomes das Duplas (Acima e Abaixo do Placar para caber nomes longos com clareza)
+            ctx.fillStyle = '#0055D4';
+            ctx.font = '800 42px Inter, sans-serif';
+            wrapCanvasText(ctx, info.home, W / 2, centerY - 170, cardW - 100, 50);
+
+            ctx.fillStyle = '#1D1D1F';
+            ctx.font = '800 42px Inter, sans-serif';
+            wrapCanvasText(ctx, info.away, W / 2, centerY + 175, cardW - 100, 50);
+
+            // Detalhe dos Sets na base do card
+            ctx.fillStyle = '#0055D4';
+            drawRoundedRect(ctx, cardX + 70, cardY + cardH - 115, cardW - 140, 64, 32);
+            ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '700 25px Inter, sans-serif';
+            ctx.fillText(setsLine, W / 2, cardY + cardH - 74);
+
+            // Rodapé institucional na arte
+            const footerY = isStory ? H - 150 : H - 65;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.font = '600 22px Inter, sans-serif';
+            ctx.fillText('Apoio: Secretaria Municipal de Educação, Cultura, Turismo, Esporte e Lazer', W / 2, footerY);
+
+            const previewImg = document.getElementById('share-preview-img');
+            previewImg.src = canvas.toDataURL('image/png');
+        }
+
+        window.downloadShareImage = function() {
+            const canvas = document.getElementById('share-canvas');
+            const link = document.createElement('a');
+            link.download = `confronto-volei-${shareFormat === '9:16' ? 'stories' : 'feed'}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('Imagem baixada com sucesso!');
+        };
+
+        window.nativeShareImage = async function() {
+            const canvas = document.getElementById('share-canvas');
+            canvas.toBlob(async (blob) => {
+                if (!blob) return;
+                const file = new File([blob], `confronto-volei-${shareFormat === '9:16' ? 'stories' : 'feed'}.png`, { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share({
+                            files: [file],
+                            title: 'Open Vôlei de Praia',
+                            text: 'Acompanhe o placar ao vivo do Open Vôlei de Praia!'
+                        });
+                    } catch (err) {
+                        if (err.name !== 'AbortError') downloadShareImage();
+                    }
+                } else {
+                    downloadShareImage();
+                }
+            }, 'image/png');
+        };
+
+        // ==========================================
+        // 5. BACKUP, RESET E MODAIS
+        // ==========================================
+        window.exportData = function() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", "torneio_volei_12_duplas.json");
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+            showToast('Backup exportado!');
+        };
+
+        window.importData = function(event) {
+            if (!isOrganizer) return;
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed.manualGroups && parsed.groups && parsed.knockout) {
+                        state = normalizeState(parsed);
+                        saveState();
+                        renderAllViews();
+                        showToast('Torneio carregado e publicado!');
+                    } else {
+                        showToast('Arquivo inválido!', true);
+                    }
+                } catch (err) {
+                    showToast('Erro ao ler arquivo JSON!', true);
+                }
+            };
+            reader.readAsText(file);
+        };
+
+        let modalCallback = null;
+        function openModal(title, desc, callback) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-desc').textContent = desc;
+            modalCallback = callback;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        window.closeModal = function() {
+            const modal = document.getElementById('confirm-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+            modalCallback = null;
+        };
+
+        window.confirmReset = function() {
+            if (!isOrganizer) return;
+            openModal('Resetar Todo o Torneio?', 'Todos os nomes e placares serão apagados ao vivo.', () => {
+                const currentPin = state.pin || "2026";
+                state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+                state.pin = currentPin;
+                saveState();
+                renderAllViews();
+                switchTab('setup');
+                showToast('Torneio resetado!');
+            });
+        };
+
+        window.onload = () => {
+            const confirmBtn = document.getElementById('modal-confirm-btn');
+            if (confirmBtn) {
+                confirmBtn.addEventListener('click', () => {
+                    if (modalCallback) modalCallback();
+                    closeModal();
+                });
+            }
+
+            const today = new Date().toISOString().split('T')[0];
+            const schedDateInput = document.getElementById('sched-date');
+            if (schedDateInput && !schedDateInput.value) schedDateInput.value = today;
+
+            updateRoleUI();
+            updateFavoritesBar();
+            renderAllViews();
+            initRealtimeSync();
+        };
+    </script>
+</body>
+</html>
